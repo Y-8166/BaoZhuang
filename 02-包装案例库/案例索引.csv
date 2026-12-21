@@ -3,7 +3,7 @@ case_id,title,label_primary,topics,structure_primary,status,path
 02-CASE-0002,利乐与Sterilgarda斜顶无菌纸包,02,13,S07,review-needed,02-酒水饮料包装/案例/02-CASE-0002-利乐与Sterilgarda斜顶无菌纸包/00-案例概览与原图来源.md
 09-CASE-0001,Apple-Watch-Series-9包装,09,13,unknown,review-needed,09-电子产品包装/案例/09-CASE-0001-Apple-Watch-Series-9包装/00-案例概览与原图来源.md
 03-CASE-0001,Vox-Tea反插茶盒,03,-,S01,review-needed,03-茶叶包装/案例/03-CASE-0001-Vox-Tea反插茶盒/00-案例概览与原图来源.md
-04-CASE-0001,Nēmah磁吸护肤油盒,04,-,S02,review-needed,04-美妆个护包装/案例/04-CASE-0001-Nēmah磁吸护肤油盒/00-案例概览与原图来源.md
+04-CASE-0001,Nēmah磁吸护肤油盒,04,-,S02,review-needed,04-美妆个护包装/案例/04-CASE-0001,Nēmah磁吸护肤油盒,04,-,S02,review-needed,04-美妆个护包装/案例/04-CASE-0001-Nēmah磁吸护肤油盒/00-案例概览与原图来源.md
 01-CASE-0001,Hacendado金枪鱼易揭罐,01,-,S04,review-needed,01-食品包装/案例/01-CASE-0001-Hacendado金枪鱼易揭罐/00-案例概览与原图来源.md
 08-CASE-0001,Nana吸嘴补充袋,08,13/15,S05,review-needed,08-日化家居包装/案例/08-CASE-0001-Nana吸嘴补充袋/00-案例概览与原图来源.md
 01-CASE-0002,Le-Marin纸基海鲜托盘,01,13,S06,review-needed,01-食品包装/案例/01-CASE-0002-Le-Marin纸基海鲜托盘/00-案例概览与原图来源.md
@@ -36,3 +36,9 @@ case_id,title,label_primary,topics,structure_primary,status,path
 02-CASE-0028,茅台景泰蓝新春礼盒,02,14,S02,review-needed,02-酒水饮料包装/案例/02-CASE-0028-茅台景泰蓝新春礼盒/00-案例概览与原图来源.md
 02-CASE-0029,雪花醴,02,14,S03,review-needed,02-酒水饮料包装/案例/02-CASE-0029-雪花醴/00-案例概览与原图来源.md
 02-CASE-0030,雪花匠心营造,02,15,S03,review-needed,02-酒水饮料包装/案例/02-CASE-0030-雪花匠心营造/00-案例概览与原图来源.md
+02-CASE-0031,光良数据瓶,02,15,S03,review-needed,02-酒水饮料包装/案例/02-CASE-0031-光良数据瓶/00-案例概览与原图来源.md
+02-CASE-0032,头号种子,02,15,S03,review-needed,02-酒水饮料包装/案例/02-CASE-0032-头号种子/00-案例概览与原图来源.md
+02-CASE-0033,侏罗纪汾酒,02,14/15,S03,review-needed,02-酒水饮料包装/案例/02-CASE-0033-侏罗纪汾酒/00-案例概览与原图来源.md
+02-CASE-0034,熊猫团团,02,14/15,S03,review-needed,02-酒水饮料包装/案例/02-CASE-0034-熊猫团团/00-案例概览与原图来源.md
+02-CASE-0035,丛台活分子V10生肖限量版,02,14/15,S03,review-needed,02-酒水饮料包装/案例/02-CASE-0035-丛台活分子V10生肖限量版/00-案例概览与原图来源.md
+02-CASE-0036,金沙摘要财神快车,02,14/15/16,S03,review-needed,02-酒水饮料包装/案例/02-CASE-0036-金沙摘要财神快车/00-案例概览与原图来源.md
