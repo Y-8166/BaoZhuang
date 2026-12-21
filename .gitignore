@@ -22,3 +22,7 @@ Desktop.ini
 # 本地工作区
 .workbuddy/
 .slidep/
+
+# Python
+__pycache__/
+*.py[cod]

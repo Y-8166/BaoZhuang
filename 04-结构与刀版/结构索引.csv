@@ -1,0 +1,3 @@
+struct_id,family,case_id,object,confirmed,unknowns
+STRUCT-0001,S03,02-CASE-0001,曲线玻璃瓶,玻璃瓶与外形识别意图,瓶口配合、壁厚与图纸
+STRUCT-0002,S07,02-CASE-0002,斜顶无菌纸包,斜顶与纸基阻隔方案,封口参数与设备接口

@@ -1,0 +1,5 @@
+case_id,row_id,value,unit,field,source_locator,qualifier
+02-CASE-0001,L1-1,1915,年,曲线瓶专利年份,11 Facts / 1915,区分专利与投用
+02-CASE-0001,L1-2,6.5,oz（原文）,历史瓶装规格,11 Facts / 1955,饮品规格，非玻璃重量
+02-CASE-0001,L1-3,14.5,oz（质量）,早期合同瓶重下限,品牌瓶史 / German Green,下限，非实测均值
+02-CASE-0001,L1-4,1993,年,PET 曲线瓶版本,11 Facts / 1993,另一个材质版本

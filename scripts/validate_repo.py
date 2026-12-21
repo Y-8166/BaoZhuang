@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Validate the packaging design knowledge base skeleton (no third-party packages)."""
+"""Validate the packaging design knowledge base (no third-party packages)."""
 from __future__ import annotations
+import csv
+import io
+import json
 import re
-import sys
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-issues: list[str] = []
+
 
 # ---- Expected skeleton --------------------------------------------------
 ROOT_FILES = ['README.md', '导入与更新指南.md', '.gitignore', '.gitattributes']
@@ -36,77 +39,207 @@ EXPECTED = {
 STAGES = ['01-立项调研', '02-定位与策略', '03-结构设计', '04-视觉设计',
           '05-打样验证', '06-量产跟进', '07-交付复盘']
 
-for name in ROOT_FILES:
-    if not (ROOT / name).is_file():
-        issues.append(f'missing root file: {name}')
-for d in MODULE_DIRS:
-    if not (ROOT / d).is_dir():
-        issues.append(f'missing module directory: {d}')
-if not (ROOT / 'scripts').is_dir():
-    issues.append('missing scripts/')
-if not (ROOT / '.github' / 'workflows').is_dir():
-    issues.append('missing .github/workflows/')
 
-for module, files in EXPECTED.items():
-    actual = sorted(p.name for p in (ROOT / module).iterdir() if p.is_file())
-    if actual != sorted(files):
-        issues.append(f'{module}: expected {sorted(files)}, got {actual}')
+CASE_FILES = ['00-案例概览与原图来源.md', '01-结构类型分析.md', '02-基础数据集.md',
+              '02-基础数据集.csv', '03-材料分析.md', '04-工艺分析.md', '05-视觉编码分析.md',
+              '06-法规标注分析.md', '07-评估与打样记录.md', '08-信息归档与回写.md']
+FAMILIES = {f'S0{i}' for i in range(1, 8)}
+MAIN_LABELS = {f'{i:02}' for i in [*range(1, 10), 11, 12, 17]}
+LINK = re.compile(r'!?\[[^\]\n]*\]\(([^)\n]+)\)')
 
-stage_root = ROOT / '10-项目阶段模板'
-stage_dirs = sorted(p.name for p in stage_root.iterdir() if p.is_dir())
-if stage_dirs != sorted(STAGES):
-    issues.append(f'10/ stages expected {sorted(STAGES)}, got {stage_dirs}')
-for s in STAGES:
-    if not (stage_root / s / 'README.md').is_file():
-        issues.append(f'missing stage README: 10/{s}/README.md')
 
-scripts = sorted(p.name for p in (ROOT / 'scripts').iterdir() if p.is_file())
-if scripts != ['recommend_design.py', 'validate_repo.py']:
-    issues.append(f'scripts/ expected the two validators, got {scripts}')
-workflows = sorted(p.name for p in (ROOT / '.github' / 'workflows').iterdir() if p.is_file())
-if workflows != ['validate-packaging.yml']:
-    issues.append(f'workflow mismatch: {workflows}')
+def front(source):
+    if not source.startswith('---\n') or '\n---\n' not in source:
+        return {}
+    return {k.strip(): v.strip().strip('"') for line in source.split('\n---\n', 1)[0].splitlines()
+            if ':' in line for k, v in [line.split(':', 1)]}
 
-# ---- Numbering uniqueness within each parent directory ------------------
-for path in [ROOT, *[p for p in ROOT.rglob('*') if p.is_dir() and '.git' not in p.parts]]:
-    seen: dict[str, str] = {}
-    for child in path.iterdir():
-        prefix = child.name[:2]
-        if re.fullmatch(r'\d{2}', prefix):
-            if prefix in seen and seen[prefix] != child.name:
-                issues.append(f'duplicate numbering in {path.relative_to(ROOT) or "."}: '
-                             f'{seen[prefix]} vs {child.name}')
-            seen.setdefault(prefix, child.name)
 
-# ---- No images inside the structural taxonomy ---------------------------
-for p in (ROOT / '01-包装类型与结构').rglob('*'):
-    if p.is_file() and p.suffix.lower() in {'.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp'}:
-        issues.append(f'image not allowed in 01/: {p.relative_to(ROOT)}')
+def validate(root=ROOT):
+    root = root.resolve()
+    issues = []
+    case, mat, structure, score, standard = [root / MODULE_DIRS[i] for i in (2, 3, 4, 8, 9)]
 
-# ---- Relative markdown links must resolve inside the repository ---------
-pattern = re.compile(r'!?\[[^\]\n]*\]\(([^\)\n]+)\)')
-for f in sorted(ROOT.rglob('*.md')):
-    src = f.read_text(encoding='utf-8')
-    src = re.sub(r'^\s*(```|~~~)[\s\S]*?^\s*\1[^\n]*(?:\n|$)', '', src, flags=re.MULTILINE)
-    src = re.sub(r'`[^`\n]*`', '', src)
-    for link in pattern.findall(src):
-        link = link.strip()
-        if not link or link.startswith('#'):
+    def require(p):
+        if not p.is_file():
+            issues.append(f'missing file: {p.relative_to(root)}')
+
+    def read(p):
+        try:
+            return p.read_text(encoding='utf-8-sig')
+        except (OSError, UnicodeError) as err:
+            issues.append(f'cannot read {p.name}: {err}')
+            return ''
+
+    def table(path, fields):
+        require(path)
+        if not path.is_file():
+            return []
+        try:
+            rows = list(csv.reader(io.StringIO(read(path)), strict=True))
+        except csv.Error as err:
+            issues.append(f'invalid CSV {path.name}: {err}')
+            return []
+        if len(rows) < 2 or rows[0] != fields.split():
+            issues.append(f'empty or wrong header: {path.name}')
+            return []
+        data = []
+        seen = set()
+        for i, row in enumerate(rows[1:], 2):
+            if len(row) != len(rows[0]):
+                issues.append(f'wrong width: {path.name}:{i}')
+                continue
+            data.append(dict(zip(rows[0], row)))
+            if path.name != '02-人工评估表.csv':
+                key = row[1] if path.name == '02-基础数据集.csv' else row[0]
+                if not all(c.strip() for c in row) or key in seen:
+                    issues.append(f'blank field or duplicate key: {path.name}:{i}')
+                seen.add(key)
+        return data
+
+    for name in ROOT_FILES + ['scripts/validate_repo.py', 'scripts/recommend_design.py',
+                              '.github/workflows/validate-packaging.yml', '10-项目阶段模板/README.md']:
+        require(root / name)
+    for module, files in EXPECTED.items():
+        for name in files:
+            require(root / module / name)
+    for stage in STAGES:
+        require(root / MODULE_DIRS[10] / stage / 'README.md')
+
+    docs = {}
+    numbers = {}
+    for path in root.rglob('*'):
+        if {'.git', '__pycache__', '.venv', '.pytest_cache'} & set(path.relative_to(root).parts):
             continue
-        scheme = urlparse(link).scheme.lower()
-        if scheme or link.startswith('//') or link.startswith('mailto:'):
+        rel = path.relative_to(root).as_posix()
+        if path.is_symlink():
+            issues.append(f'check symlink: {rel}')
             continue
-        pure = unquote(link.split('#', 1)[0].split('?', 1)[0])
-        target = (f.parent / pure).resolve()
-        if not target.is_relative_to(ROOT.resolve()):
-            issues.append(f'link escapes repository: {f.relative_to(ROOT)} -> {link}')
-        elif not target.exists():
-            issues.append(f'broken link: {f.relative_to(ROOT)} -> {link}')
+        match = re.match(r'^(\d{2})-(?!CASE-)', path.name)
+        if match:
+            key = (path.parent, match[1])
+            if key in numbers and (path.stem != numbers[key][0] or path.is_dir() or numbers[key][1]):
+                issues.append(f'duplicate numbering: {rel} vs {numbers[key]}')
+            numbers[key] = (path.stem, path.is_dir())
+        if not path.is_file():
+            continue
+        if rel.startswith(MODULE_DIRS[1] + '/') and path.suffix.lower() in {
+            '.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.bmp', '.tif', '.tiff', '.avif'
+        }:
+            issues.append(f'image in 01: {rel}')
+        if path.suffix.lower() != '.md':
+            continue
+        docs[path] = src = read(path)
+        src = re.sub(r'^[ \t]*(~~~|```)[^\n]*\n.*?^[ \t]*\1[ \t]*$', '', src, flags=re.M | re.S)
+        for link in LINK.findall(re.sub(r'`[^`\n]*`', '', src)):
+            link = link.strip()
+            if not link or link.startswith(('#', '//')) or urlparse(link).scheme:
+                continue
+            target = (path.parent / unquote(urlparse(link).path)).resolve()
+            if not target.is_relative_to(root) or not target.exists():
+                issues.append(f'broken or escaping link: {rel} -> {link}')
 
-if issues:
-    for i in issues:
-        print('ERROR:', i)
-    sys.exit(1)
-md_count = sum(1 for _ in ROOT.rglob('*.md'))
-print(f'OK: {md_count} markdown documents, skeleton complete, numbering unique, '
-      'no broken local links, no images in 01/.')
+    index = table(case / '案例索引.csv',
+                  'case_id title label_primary topics structure_primary status path')
+    registered = set()
+    by_id = {r['case_id']: r['structure_primary'] for r in index}
+    for row in index:
+        cid, label, family = (row[k] for k in ('case_id', 'label_primary', 'structure_primary'))
+        parts = row['path'].split('/')
+        if (label not in MAIN_LABELS or not re.fullmatch(r'\d{2}-CASE-\d{4}', cid)
+                or cid[:2] != label or family not in FAMILIES | {'unknown'}
+                or row['status'] not in {'review-needed', 'reviewed'}
+                or (family == 'unknown' and row['status'] == 'reviewed')
+                or any(t != '-' and not re.fullmatch(r'0[1-9]|1[0-7]', t)
+                       for t in row['topics'].split('/'))):
+            issues.append(f'case metadata: {cid}')
+        if (len(parts) != 4 or not parts[0].startswith(label + '-') or parts[1] != '案例'
+                or parts[2] != cid + '-' + row['title'] or parts[3] != CASE_FILES[0]
+                or '\\' in row['path'] or not (case / row['path']).resolve().is_relative_to(case)):
+            issues.append(f'case path: {cid}')
+            continue
+        overview = case / row['path']
+        registered.add(overview.parent)
+        for name in CASE_FILES:
+            require(overview.parent / name)
+        meta = front(docs.get(overview, ''))
+        for k in ('case_id', 'label_primary', 'structure_primary', 'status'):
+            if meta.get(k) != row[k]:
+                issues.append(f'index mismatch: {cid} {k}')
+        if not meta.get('source_url', '').startswith('https://'):
+            issues.append(f'case source: {cid}')
+        try:
+            date.fromisoformat(meta.get('updated', ''))
+        except ValueError:
+            issues.append(f'case date: {cid}')
+        for observation in table(overview.parent / CASE_FILES[3],
+                                 'case_id row_id value unit field source_locator qualifier'):
+            if observation['case_id'] != cid:
+                issues.append(f'observation ID: {cid}')
+    for folder in case.glob('*/案例/*'):
+        if folder.is_dir() and folder not in registered:
+            issues.append(f'unindexed case: {folder.name}')
+
+    for code in sorted(FAMILIES):
+        found = list((root / MODULE_DIRS[1]).glob(code[1:] + '-*.md'))
+        meta = front(docs.get(found[0], '')) if len(found) == 1 else {}
+        try:
+            refs = json.loads(meta.get('supporting_cases', 'null'))
+        except ValueError:
+            refs = None
+        if (meta.get('structure_family') != code or not isinstance(refs, list)
+                or any(not isinstance(c, str) or by_id.get(c) != code for c in refs)):
+            issues.append(f'family or evidence: {code}')
+    for r in table(structure / '结构索引.csv', 'struct_id family case_id object confirmed unknowns'):
+        if (not re.fullmatch(r'STRUCT-\d{4}', r['struct_id']) or r['family'] not in FAMILIES
+                or by_id.get(r['case_id']) != r['family']):
+            issues.append(f'structure reference: {r["struct_id"]}')
+    for r in table(mat / '材料选型.csv', 'mat_id family parameters candidate_use verify risk'):
+        if not re.fullmatch(r'MAT-\d{4}', r['mat_id']):
+            issues.append(f'material ID: {r["mat_id"]}')
+    for r in table(standard / '标准索引.csv',
+                   'std_id code title kind status_at_review effective_date scope source_url checked_at'):
+        try:
+            checked = date.fromisoformat(r['checked_at'])
+            if r['effective_date'] != '待核':
+                start = date.fromisoformat(r['effective_date'])
+                if (start > checked) != (r['status_at_review'] in {'待实施', '待施行'}):
+                    issues.append(f'standard timeline: {r["code"]}')
+        except ValueError:
+            issues.append(f'standard date: {r["code"]}')
+        if not re.fullmatch(r'STD-\d{4}', r['std_id']) or not r['source_url'].startswith('https://'):
+            issues.append(f'standard ID or URL: {r["code"]}')
+
+    rubric = table(score / '02-人工评估表.csv',
+                   '口径 维度 证据 1分 3分 5分 项目或案例 SKU与版本 目标 人工实评 状态 依据与反例 评估者 日期 改进与复核')
+    guide = docs.get(score / 'README.md', '')
+    if len(rubric) != 7 or len({r['维度'] for r in rubric}) != 7:
+        issues.append('expected seven scoring dimensions')
+    for row in rubric:
+        cells = list(row.values())
+        if (not all(cells[:6]) or cells[0] not in guide or '| ' + ' | '.join(cells[1:6]) + ' |' not in guide
+                or any(cells[6:10] + cells[11:]) or cells[10] != '未测试'):
+            issues.append(f'score template drift: {cells[1]}')
+
+    project = root / MODULE_DIRS[-1]
+    ledger = docs.get(project / EXPECTED[project.name][0], '')
+    ids = re.findall(r'^\|\s*(PROJECT-\d{4})\s*\|', ledger, flags=re.M)
+    folders = []
+    for folder in project.glob('PROJECT-*'):
+        if folder.is_dir():
+            require(folder / '00-项目说明.md')
+            folders.append(folder.name[:12])
+            if not re.fullmatch(r'PROJECT-\d{4}-.+', folder.name):
+                issues.append(f'project folder: {folder.name}')
+    if sorted(ids) != sorted(folders) or len(set(ids)) != len(ids):
+        issues.append('project ledger mismatch')
+    return issues
+
+
+if __name__ == '__main__':
+    errors = validate()
+    for error in errors:
+        print('ERROR:', error)
+    if errors:
+        raise SystemExit(1)
+    print('OK: required files, numbering, local links, cases, tables and project ledger.')
