@@ -1,0 +1,24 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# 临时与锁文件
+*.tmp
+*.bak
+~$*
+*.idlk
+*.autosave
+*.lock
+
+# 设计软件自动生成
+*.ai.png
+*.psd.png
+*.lrprev
+*.lrdata
+
+# 本地工作区
+.workbuddy/
+.slidep/
