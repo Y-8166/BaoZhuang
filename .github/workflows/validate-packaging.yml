@@ -1,0 +1,18 @@
+name: Validate packaging knowledge base
+on:
+  push:
+  pull_request:
+jobs:
+  check-documents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate skeleton, numbering, links, and image placement
+        run: python scripts/validate_repo.py
+      - name: Self-test cross-system candidate router
+        run: python scripts/recommend_design.py --self-test
