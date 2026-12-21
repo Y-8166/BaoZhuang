@@ -114,9 +114,9 @@ def validate(root=ROOT):
     docs = {}
     numbers = {}
     for path in root.rglob('*'):
-        if {'.git', '__pycache__', '.venv', '.pytest_cache'} & set(path.relative(root).parts):
+        if {'.git', '__pycache__', '.venv', '.pytest_cache'} & set(path.relative_to(root).parts):
             continue
-        rel = path.relative(root).as_posix()
+        rel = path.relative_to(root).as_posix()
         if path.is_symlink():
             issues.append(f'check symlink: {rel}')
             continue
@@ -187,7 +187,7 @@ def validate(root=ROOT):
 
     for code in sorted(FAMILIES):
         found = list((root / MODULE_DIRS[1]).glob(code[1:] + '-*.md'))
-        meta = front(docs.get(found[0], '')) if len(found[0], '') if len(found) == 1 else {}
+        meta = front(docs.get(found[0], '')) if len(found) == 1 else {}
         try:
             refs = json.loads(meta.get('supporting_cases', 'null'))
         except ValueError:
