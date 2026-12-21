@@ -1,0 +1,4 @@
+case_id,row_id,value,unit,field,source_locator,qualifier
+03-CASE-0001,L1-1,15,袋/盒,茶袋数量,Journey 正文,数量不能换算重量
+03-CASE-0001,L1-2,RTE,不适用,折盒封口,Type,未给刀版与实测尺寸
+03-CASE-0001,L1-3,黑底配绿红花卉,不适用,视觉关系,Journey 正文,无印刷色值

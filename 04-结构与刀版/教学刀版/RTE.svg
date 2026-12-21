@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="297mm" height="210mm" viewBox="0 0 297 210" font-family="Arial, sans-serif">
+<title>Reverse tuck / 60 x 32 x 78 mm / concept only</title>
+<g id="GLUE" inkscape:groupmode="layer" inkscape:label="GLUE / reference" fill="#fde9bf">
+<polygon points="31.44,68 20.56,71 20.56,143 31.44,146"/>
+</g>
+<g id="CUT" inkscape:groupmode="layer" inkscape:label="CUT" fill="none" stroke="#c63d37" stroke-width=".28" stroke-linejoin="round">
+<polygon points="31.44,68 91.44,68 92.04,68 97.8,42.2 117.08,42.2 122.84,68 123.44,68 124.04,68 124.04,36 125.04,36 125.04,26 127.04,24 179.84,24 181.84,26 181.84,36 182.84,36 182.84,68 183.44,68 184.04,68 189.8,42.2 209.08,42.2 214.84,68 215.44,68 215.44,146 214.84,146 209.08,171.8 189.8,171.8 184.04,146 183.44,146 123.44,146 122.84,146 117.08,171.8 97.8,171.8 92.04,146 91.44,146 90.84,146 90.84,178 89.84,178 89.84,188 87.84,190 35.04,190 33.04,188 33.04,178 32.04,178 32.04,146 31.44,146 20.56,143 20.56,71"/></g>
+<g id="CREASE" inkscape:groupmode="layer" inkscape:label="CREASE" fill="none" stroke="#146ba1" stroke-width=".26" stroke-dasharray="2.1 1.15">
+<polyline points="92.04,68 122.84,68"/>
+<polyline points="124.04,68 182.84,68"/>
+<polyline points="125.04,36 181.84,36"/>
+<polyline points="184.04,68 214.84,68"/>
+<polyline points="32.04,146 90.84,146"/>
+<polyline points="33.04,178 89.84,178"/>
+<polyline points="92.04,146 122.84,146"/>
+<polyline points="184.04,146 214.84,146"/>
+<polyline points="31.44,68 31.44,146"/>
+<polyline points="91.44,68 91.44,146"/>
+<polyline points="123.44,68 123.44,146"/>
+<polyline points="183.44,68 183.44,146"/>
+</g>
+<g id="NOTES" inkscape:groupmode="layer" inkscape:label="NOTES / non-production">
+<path d="M10 15 H287 M235 21 V193 M10 197 H287" stroke="#acc1c5" stroke-width=".24" fill="none"/>
+<text x="10" y="10" font-size="4" font-weight="700" text-anchor="start" fill="#173747">BAOZHUANG   /   PAPER STRUCTURES</text>
+<text x="287" y="10" font-size="3.4" font-weight="700" text-anchor="end" fill="#173747">STUDY    01    /    RTE</text>
+<text x="153.44" y="52" font-size="3" font-weight="700" text-anchor="middle" fill="#486675">TOP</text>
+<text x="61.44" y="162" font-size="3" font-weight="700" text-anchor="middle" fill="#486675">BASE</text>
+<text x="61.44" y="107" font-size="3" font-weight="700" text-anchor="middle" fill="#486675">FRONT</text>
+<text x="107.44" y="107" font-size="3" font-weight="700" text-anchor="middle" fill="#486675">SIDE A</text>
+<text x="153.44" y="107" font-size="3" font-weight="700" text-anchor="middle" fill="#486675">BACK</text>
+<text x="199.44" y="107" font-size="3" font-weight="700" text-anchor="middle" fill="#486675">SIDE B</text>
+<text x="240" y="33" font-size="8" font-weight="700" text-anchor="start" fill="#173747">RTE</text>
+<text x="240" y="41" font-size="4" font-weight="400" text-anchor="start" fill="#21435a">Reverse tuck</text>
+<text x="240" y="56" font-size="2.85" font-weight="700" text-anchor="start" fill="#52717c">SCORE PITCH   /   mm</text>
+<text x="240" y="64" font-size="3.9" font-weight="400" text-anchor="start" fill="#21435a">W     60</text>
+<text x="240" y="71" font-size="3.9" font-weight="400" text-anchor="start" fill="#21435a">D      32</text>
+<text x="240" y="78" font-size="3.9" font-weight="400" text-anchor="start" fill="#21435a">H      78</text>
+<text x="240" y="92" font-size="2.85" font-weight="700" text-anchor="start" fill="#52717c">FLAT SIZE   /   mm</text>
+<text x="240" y="100" font-size="3.8" font-weight="400" text-anchor="start" fill="#21435a">194.88 x 166</text>
+<path d="M240 116 h12" stroke="#c63d37" stroke-width=".4"/><path d="M240 125 h12" stroke="#146ba1" stroke-width=".4" stroke-dasharray="2 1"/><rect x="240" y="132" width="12" height="4" fill="#fde9bf"/>
+<text x="256" y="117" font-size="3.3" font-weight="400" text-anchor="start" fill="#21435a">CUT</text>
+<text x="256" y="126" font-size="3.3" font-weight="400" text-anchor="start" fill="#21435a">CREASE</text>
+<text x="256" y="135" font-size="3.3" font-weight="400" text-anchor="start" fill="#21435a">GLUE AREA</text>
+<text x="240" y="153" font-size="3" font-weight="700" text-anchor="start" fill="#9e392f">ZERO CALIPER</text>
+<text x="240" y="160" font-size="3.2" font-weight="400" text-anchor="start" fill="#21435a">Fit test required</text>
+<text x="240" y="167" font-size="3.2" font-weight="400" text-anchor="start" fill="#21435a">No bleed or artwork</text>
+<text x="240" y="174" font-size="3.2" font-weight="400" text-anchor="start" fill="#21435a">Outside view</text>
+<text x="10" y="204" font-size="3.2" font-weight="700" text-anchor="start" fill="#173747">01   /   1:1    ·    PRINT AT 100%    /    NOT FOR PRODUCTION</text>
+<path d="M237 201 v4 m0 -2 h50 m0 -2 v4" stroke="#173747" stroke-width=".3"/>
+<text x="233" y="204" font-size="3.2" font-weight="400" text-anchor="end" fill="#173747">50 mm</text>
+</g>
+</svg>

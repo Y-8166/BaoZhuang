@@ -10,3 +10,14 @@
 4. 核对 [06](../06-视觉设计与法规标注/README.md) 标注与 [05](../05-印刷工艺与表面处理/README.md) 实样。若冲突，先改风格。档案留 style_id、来源 CASE、版本、反例与复核人，目录按实际需要保存风格档案、JSON 母版和中文说明。
 
 **研究示例**　从[曲线瓶案例](../02-包装案例库/02-酒水饮料包装/案例/02-CASE-0001-可口可乐曲线玻璃瓶/00-案例概览与原图来源.md)提取「轮廓和图形能彼此提示」这一假设。自创一个形态母题，在瓶肩和外盒负形各使用一次。保留两处节奏关系，分别调整弧度、留白和工艺。遮标后再测配对，避免借用原品牌外形、字标和配色组合。
+
+## 可直接复制的研究母版
+
+| 方向 | 适合解决的问题 | 研究证据 | 主档 |
+| --- | --- | --- | --- |
+| [夜色植绘](botanical-night@v1/README.md) | 大块深底、植物轮廓与折边 | 03-CASE-0001 | [中文](botanical-night@v1/母版.zh.json) · [English](botanical-night@v1/master.en.json) |
+| [白底色标](white-index@v1/README.md) | 多 SKU 区分、图标与字段层级 | 03-CASE-0002 | [中文](white-index@v1/母版.zh.json) · [English](white-index@v1/master.en.json) |
+
+两套都是从公开设计说明推导的研究提案，尚未实物复核。十个包装观察项经 `packaging.field_map` 映射到十三个视觉系统，避免两套参数分别维护。证据路径以 02 目录为根。原文可证实的部分见各档案首段。不得假定原品牌配色、字体或版式已获复制许可。
+
+**使用顺序**　保留原档，另在项目中填写 theme 的 subject、scene、action、intent、text。未指定文字用 null。按实际可印面填 aspect_ratio，窄侧面选 narrow，其他选 main。将命中项写进 adaptation，字段为 rule_id、case_id、target、instruction。调用时只选一个语言版本，成品和样品留在项目内。

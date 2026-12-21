@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "task_type": "visual_style_cloning",
+  "locale": "zh-CN",
+  "style_profile": {
+    "id": "white-index",
+    "version": 1,
+    "name": "白底色标",
+    "systems": {
+      "style_identity": {
+        "locked": [
+          "以清晰白底、类别色和自绘符号构成系列识别。"
+        ],
+        "adaptive": []
+      },
+      "color_system": {
+        "locked": [
+          "白色占主导，每款有一个类别色，并配非颜色识别线索。"
+        ],
+        "adaptive": []
+      },
+      "lighting_system": {
+        "locked": [
+          "平面稿保持均匀照明，反射效果仅在单独实样视图说明。"
+        ],
+        "adaptive": []
+      },
+      "composition_system": {
+        "locked": [
+          "主面按统一起线对齐，产品名与类别标记成组。"
+        ],
+        "adaptive": [
+          {
+            "id": "panel",
+            "cases": [
+              {
+                "id": "narrow",
+                "when": "窄侧面",
+                "use": "将操作符号纵向排列，单位与数值不拆行。"
+              },
+              {
+                "id": "main",
+                "when": "主要展示面或其他面",
+                "use": "把类别色与形状标记放在同一视觉区，保留品名位置。"
+              }
+            ],
+            "default_case": "main"
+          }
+        ]
+      },
+      "scale_system": {
+        "locked": [
+          "主标记大于说明图标，相邻规格保持相同视觉级别。"
+        ],
+        "adaptive": []
+      },
+      "painting_language": {
+        "locked": [
+          "图标采用少量几何形与等重线，字形保持清楚。"
+        ],
+        "adaptive": []
+      },
+      "edge_hierarchy": {
+        "locked": [
+          "信息边界干净，装饰不与小字相交。"
+        ],
+        "adaptive": []
+      },
+      "finish_control": {
+        "locked": [
+          "透明亮纹仅作候选工艺，单独交付工艺遮罩。"
+        ],
+        "adaptive": []
+      },
+      "information_density": {
+        "locked": [
+          "让主面疏朗，参数及使用说明在次级面成组排列。"
+        ],
+        "adaptive": []
+      },
+      "material_system": {
+        "locked": [
+          "白色是视觉目标，基材、白墨和光油须另行打样。"
+        ],
+        "adaptive": []
+      },
+      "subject_system": {
+        "locked": [
+          "选取实际产品的分类或操作动作作为符号依据。"
+        ],
+        "adaptive": []
+      },
+      "anchor_system": {
+        "locked": [
+          "优先定位品名与分类，再看操作步骤。"
+        ],
+        "adaptive": []
+      },
+      "tension_system": {
+        "locked": [
+          "用大留白与小面积色块的对照集中注意。"
+        ],
+        "adaptive": []
+      }
+    },
+    "negative_prompt": [
+      "装饰满铺",
+      "反光遮盖文字",
+      "复制现有字体和字标"
+    ]
+  },
+  "theme": null,
+  "adaptation": [],
+  "format": {
+    "aspect_ratio": null,
+    "output_type": "single_image"
+  },
+  "packaging": {
+    "source_case": "03-CASE-0002",
+    "evidence_path": "03-茶叶包装/案例/03-CASE-0002-Teabox茶类识别系统/05-视觉编码分析.md",
+    "status": "study-only",
+    "verification": "untested",
+    "field_map": {
+      "style_identity": [
+        "style_identity"
+      ],
+      "color_system": [
+        "color_system",
+        "tension_system"
+      ],
+      "material_finish": [
+        "material_system",
+        "finish_control"
+      ],
+      "typography": [
+        "composition_system",
+        "anchor_system"
+      ],
+      "illustration_language": [
+        "painting_language",
+        "subject_system"
+      ],
+      "composition": [
+        "composition_system",
+        "scale_system"
+      ],
+      "texture": [
+        "edge_hierarchy",
+        "finish_control"
+      ],
+      "ornament_system": [
+        "subject_system",
+        "tension_system"
+      ],
+      "lighting": [
+        "lighting_system"
+      ],
+      "information_density": [
+        "information_density",
+        "anchor_system"
+      ]
+    }
+  }
+}

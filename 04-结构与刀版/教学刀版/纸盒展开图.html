@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纸盒展开图 · BaoZhuang</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f2ec;color:#183936;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0}header,main,footer{max-width:1480px;margin:auto;padding:22px 4vw}header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #bdc9c5}header strong{font-size:17px;letter-spacing:2px}small,header span{color:#546e6a;font-size:12px}h1{font-size:28px;letter-spacing:-.6px;margin:0 0 12px}main{display:grid;grid-template-columns:275px minmax(0,1fr);gap:3.6vw;align-items:start;padding-top:4vh}button,input,select{color:inherit;font:inherit;border:1px solid #b7c7c2;background:#fff;border-radius:7px;padding:10px 12px;width:100%}button,select{cursor:pointer}button:hover{filter:brightness(.94)}button:disabled{opacity:.45;cursor:default}label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}input,select{display:block;margin-top:5px;font-size:16px;font-weight:500}#actions{display:flex;gap:8px}#svg{background:#164e47;color:white;border-color:#164e47}#preview{background:white;box-shadow:0 8px 25px #1d3a3610}svg{width:100%;height:auto;display:block}#status{font-size:14px;margin:18px 0}#warn{color:#96362c}#reset{border:0;background:none;color:#37605b;text-align:left;padding-left:0;text-decoration:underline;font-size:13px}p{margin:12px 0}.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}.legend label{margin:0;cursor:pointer}.legend input{display:inline-block;width:auto;margin:0 6px 0 0;accent-color:#164e47}footer{border-top:1px solid #bdc9c5;color:#47605b;font-size:13px}#note{max-width:70ch}@media(max-width:780px){main{grid-template-columns:1fr;gap:16px}header span{display:none}#sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}input{padding:7px}main{padding-top:15px}h1{font-size:23px}}
+</style>
+<header><strong>纸盒结构研究室</strong><span>BAOZHUANG　/　04　结构与刀版</span></header>
+<main><section><h1>纸盒展开图</h1><small>按压线中心距绘制 · 单位 mm</small>
+<label>结构<select id="type"><option value="RTE">反向插口盒　RTE</option><option value="STE">同向插口盒　STE</option><option value="SLEEVE">两端开口套筒</option><option value="TRAY">四角粘合托盘</option></select></label>
+<div id="sizes"><label>W 宽<input id="v0" type="number" min="20" max="500" step="0.1" required></label><label>D 深<input id="v1" type="number" min="20" max="500" step="0.1" required></label><label>H 高<input id="v2" type="number" min="20" max="500" step="0.1" required></label></div>
+<button id="reset">恢复本款示例尺寸</button><div id="status" aria-live="polite"></div>
+<div id="actions"><button id="svg">下载 SVG</button><button id="dxf">下载 DXF</button></div>
+<p id="warn">白样教学稿 · 零纸厚模型，不可直接制版。</p>
+</section><section><div id="preview"></div><div class="legend"><span style="color:#b13127">实线　切线</span><span style="color:#146ba1">虚线　压线</span><label><input type="checkbox" id="glue" checked>粘合片</label><label><input type="checkbox" id="notes" checked>参考标注</label></div><p id="note"></p><small>显示开关只影响预览。SVG 保留所有图层，DXF 仅含 CUT 和 CREASE 两层几何。导入时指定毫米。</small></section></main>
+<footer>外表面朝向观察者。尺寸范围 20–500 mm，步长 0.1 mm。按实际尺寸打印 SVG，用 50 mm 标尺核对。实际纸厚、折弯补偿、锁口、套合及承重需与供应商确认。套筒和托盘为独立样例，未配对。</footer>
+<script id="geometry">
+function geometry(type,w,d,h) {
+  if(!['RTE','STE','SLEEVE','TRAY'].includes(type)) throw Error('请选择结构')
+  if(![w,d,h].every(v=>Number.isFinite(v)&&v>=20&&v<=500)) throw Error('尺寸范围为 20 至 500 mm')
+  const tray=type==='TRAY', sleeve=type==='SLEEVE'
+  const g=Math.min(14,d*.34), t=Math.min(12,h*.21,d*.38)
+  const cut=[], crease=[], glue=[], labels=[]
+  const line=(x,y,X,Y)=>crease.push([[x,y],[X,Y]])
+  const tag=(x,y,s)=>labels.push([x,y,s])
+  if(!tray) {
+    const x=[0,w,w+d,2*w+d,2*(w+d)]
+    const wing=Math.min(.43*w,.82*d)
+    function end(y,sign,main) {
+      const pts=[[0,y]]
+      for(let i=0;i<4;i++){
+        const a=x[i], b=x[i+1], m=(a+b)/2
+        if(!sleeve && (i===main || i%2)){
+          const l=a+.6,r=b-.6
+          pts.push([l,y])
+          line(l,y,r,y)
+          if(i===main){
+            const q=y+sign*d, z=q+sign*t
+            pts.push([l,q],[l+1,q],[l+1,q+sign*(t-2)],[l+3,z],
+                     [r-3,z],[r-1,q+sign*(t-2)],[r-1,q],[r,q],[r,y])
+            line(l+1,q,r-1,q)
+            tag(m,y+sign*d/2,sign<0?'TOP':'BASE')
+          } else {
+            const bevel=Math.min(d*.18,wing*.33)
+            pts.push([l+bevel,y+sign*wing],[r-bevel,y+sign*wing],[r,y])
+          }
+        }
+        pts.push([b,y])
+      }
+      return pts
+    }
+    cut.push(...end(0,-1,2),...end(h,1,type==='RTE'?0:2).reverse(),[-g,h-3],[-g,3])
+    glue.push([[0,0],[-g,3],[-g,h-3],[0,h]])
+    for(const u of x.slice(0,4)) line(u,0,u,h)
+    for(let i=0;i<4;i++) tag((x[i]+x[i+1])/2,h/2,['FRONT','SIDE A','BACK','SIDE B'][i])
+  } else {
+    const a=Math.min(h*.72,w*.22), k=Math.min(h*.14,4)
+    const top=[[-h,0],[-h+k,-a],[-k,-a],[-.6,0],[0,0],[0,-h],[w,-h],
+               [w,0],[w+.6,0],[w+k,-a],[w+h-k,-a],[w+h,0]]
+    cut.push(...top,...top.map(([x,y])=>[x,d-y]).reverse())
+    for(const y of [0,d]){
+      line(0,y,w,y)
+      line(-h,y,-.6,y)
+      line(w+.6,y,w+h,y)
+    }
+    for(const xx of [0,w])line(xx,0,xx,d)
+    for(const p of [top.slice(0,4),top.slice(-4)]){
+      glue.push(p,p.map(([x,y])=>[x,d-y]))
+    }
+    tag(w/2,d/2,'BASE')
+    tag(w/2,-h/2,'BACK')
+    tag(w/2,d+h/2,'FRONT')
+    tag(-h/2,d/2,'L')
+    tag(w+h/2,d/2,'R')
+  }
+  const xx=cut.map(p=>p[0]), yy=cut.map(p=>p[1])
+  const left=Math.min(...xx), topY=Math.min(...yy)
+  const width=Math.max(...xx)-left,height=Math.max(...yy)-topY
+  return {type,w,d,h,cut,crease,glue,labels,left,topY,width,height}
+}
+const fmt=x=>Number(x.toFixed(4))
+function render(net){
+  const {type,w,d,h,cut,crease,glue,labels,left,topY,width,height}=net
+  const W=Math.max(297,Math.ceil(width+85)),H=Math.max(210,Math.ceil(height+44))
+  const ox=(W-61-width)/2-left,oy=(H+4-height)/2-topY,rx=W-57
+  const coords=p=>p.map(([x,y])=>fmt(x+ox)+','+fmt(y+oy)).join(' ')
+  function label(x,y,s,size=3.3,color='#21435a',bold=400,align='start'){
+    return '<text x="'+fmt(x)+'" y="'+fmt(y)+'" font-size="'+size+'" font-weight="'+bold+'" text-anchor="'+align+'" fill="'+color+'">'+s+'</text>'
+  }
+  const name={STE:'Straight tuck',RTE:'Reverse tuck',SLEEVE:'Open sleeve',TRAY:'Glued tray'}[type]
+  return [
+    '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="'+W+'mm" height="'+H+'mm" viewBox="0 0 '+W+' '+H+'" font-family="Arial, sans-serif">',
+    '<title>'+name+' / '+w+' x '+d+' x '+h+' mm / concept only</title>',
+    '<g id="GLUE" inkscape:groupmode="layer" inkscape:label="GLUE / reference" fill="#fde9bf">',
+    ...glue.map(p=>'<polygon points="'+coords(p)+'"/>'),'</g>',
+    '<g id="CUT" inkscape:groupmode="layer" inkscape:label="CUT" fill="none" stroke="#c63d37" stroke-width=".28" stroke-linejoin="round">',
+    '<polygon points="'+coords(cut)+'"/></g>',
+    '<g id="CREASE" inkscape:groupmode="layer" inkscape:label="CREASE" fill="none" stroke="#146ba1" stroke-width=".26" stroke-dasharray="2.1 1.15">',
+    ...crease.map(p=>'<polyline points="'+coords(p)+'"/>'),'</g>',
+    '<g id="NOTES" inkscape:groupmode="layer" inkscape:label="NOTES / non-production">',
+    '<path d="M10 15 H'+(W-10)+' M'+(rx-5)+' 21 V'+(H-17)+' M10 '+(H-13)+' H'+(W-10)+'" stroke="#acc1c5" stroke-width=".24" fill="none"/>',
+    label(10,10,'BAOZHUANG   /   PAPER STRUCTURES',4,'#173747',700),
+    label(W-10,10,'STUDY    01    /    '+type,3.4,'#173747',700,'end'),
+    ...labels.map(([x,y,s])=>label(ox+x,oy+y,s,3,'#486675',700,'middle')),
+    label(rx,33,type,8,'#173747',700),label(rx,41,name,4),
+    label(rx,56,'SCORE PITCH   /   mm',2.85,'#52717c',700),
+    ...[w,d,h].map((a,i)=>label(rx,64+7*i,['W     ','D      ','H      '][i]+a,3.9)),
+    label(rx,92,'FLAT SIZE   /   mm',2.85,'#52717c',700),
+    label(rx,100,fmt(width)+' x '+fmt(height),3.8),
+    '<path d="M'+rx+' 116 h12" stroke="#c63d37" stroke-width=".4"/><path d="M'+rx+' 125 h12" stroke="#146ba1" stroke-width=".4" stroke-dasharray="2 1"/><rect x="'+rx+'" y="132" width="12" height="4" fill="#fde9bf"/>',
+    label(rx+16,117,'CUT'),label(rx+16,126,'CREASE'),label(rx+16,135,'GLUE AREA'),
+    label(rx,153,'ZERO CALIPER',3,'#9e392f',700),label(rx,160,'Fit test required',3.2),
+    label(rx,167,'No bleed or artwork',3.2),label(rx,174,'Outside view',3.2),
+    label(10,H-6,'01   /   1:1    ·    PRINT AT 100%    /    NOT FOR PRODUCTION',3.2,'#173747',700),
+    '<path d="M'+(W-60)+' '+(H-9)+' v4 m0 -2 h50 m0 -2 v4" stroke="#173747" stroke-width=".3"/>',
+    label(W-64,H-6,'50 mm',3.2,'#173747',400,'end'),'</g>','</svg>',''
+  ].join('\n')
+}
+function dxf(net){
+  const out=[]
+  const push=(...args)=>out.push(...args)
+  push(0,'SECTION',2,'HEADER',9,'$ACADVER',1,'AC1009',9,'$MEASUREMENT',70,1,0,'ENDSEC')
+  push(0,'SECTION',2,'TABLES',0,'TABLE',2,'LTYPE',70,1,0,'LTYPE',2,'CONTINUOUS',70,0,3,'Solid line',72,65,73,0,40,0,0,'ENDTAB',0,'TABLE',2,'LAYER',70,3)
+  for(const [layer,color] of [['0',7],['CUT',1],['CREASE',5]])push(0,'LAYER',2,layer,70,0,62,color,6,'CONTINUOUS')
+  push(0,'ENDTAB',0,'ENDSEC',0,'SECTION',2,'BLOCKS',0,'ENDSEC',0,'SECTION',2,'ENTITIES')
+  const xy=([x,y])=>[fmt(x-net.left),fmt(net.height+net.topY-y)]
+  push(0,'POLYLINE',8,'CUT',66,1,10,0,20,0,30,0,70,1)
+  for(const p of net.cut){const [x,y]=xy(p);push(0,'VERTEX',8,'CUT',10,x,20,y,30,0,70,0)}
+  push(0,'SEQEND',8,'CUT')
+  for(const [a,b] of net.crease){
+    const [x,y]=xy(a),[X,Y]=xy(b)
+    push(0,'LINE',8,'CREASE',10,x,20,y,30,0,11,X,21,Y,31,0)
+  }
+  push(0,'ENDSEC',0,'EOF')
+  return out.join('\r\n')+'\r\n'
+}
+</script>
+<script>
+const $=id=>document.getElementById(id)
+const presets={"RTE":[60,32,78],"STE":[60,32,78],"SLEEVE":[72,28,110],"TRAY":[108,70,24]}
+const dims=[0,1,2].map(i=>$('v'+i))
+const tips={STE:'上、下主翼都连在背面，两端插舌向同一面收合。先试粘侧缝，再依次收防尘翼和主翼。',RTE:'上主翼连背面，下主翼连正面。上下插舌分别收向相对面。按纸样确定顶面图文方向。',SLEEVE:'只粘纵向接缝，两端贯通。W 和 D 围成截面，H 是滑动方向。另测内件外廓和抽拉间隙。',TRAY:'先折左右短侧墙和四个粘合片，再让前后墙包住粘合片。W 和 D 为底面压线距，H 为墙高。'}
+let current
+function toggle(){for(const id of ['notes','glue']){const g=$(id.toUpperCase());if(g) g.style.display=$(id).checked?'':'none'}}
+function update(){
+  const t=$('type').value
+  $('note').textContent=tips[t]
+  current=null
+  try{
+    if(!dims.every(e=>e.validity.valid))throw Error('请输入 20–500 之间的毫米数，最多一位小数。')
+    const n=geometry(t,...dims.map(e=>e.valueAsNumber))
+    $('preview').innerHTML=render(n)
+    $('status').textContent='净展开 '+fmt(n.width)+' × '+fmt(n.height)+' mm · 图纸 '+Math.max(297,Math.ceil(n.width+85))+' × '+Math.max(210,Math.ceil(n.height+44))+' mm'
+    current=n
+    toggle()
+  }catch(e){$('preview').replaceChildren();$('status').textContent=e.message}
+  $('svg').disabled=$('dxf').disabled=!current
+}
+function reset(){dims.forEach((e,i)=>e.value=presets[$('type').value][i]);update()}
+function download(kind){
+  if(!current)return
+  const isSVG=kind==='svg',n=current
+  const file=new Blob([isSVG?render(n):dxf(n)],{type:isSVG?'image/svg+xml;charset=utf-8':'application/dxf'})
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(file)
+  a.download=[n.type,n.w,n.d,n.h,'study'].join('-')+'.'+kind
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+dims.forEach(e=>e.oninput=update)
+$('type').onchange=reset
+$('reset').onclick=reset
+$('notes').onchange=$('glue').onchange=toggle
+$('svg').onclick=()=>download('svg')
+$('dxf').onclick=()=>download('dxf')
+reset()
+</script></html>

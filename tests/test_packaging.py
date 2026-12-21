@@ -62,6 +62,20 @@ class ValidationTests(unittest.TestCase):
         (self.root / '99-包装设计项目/PROJECT-9999-错误').mkdir()
         self.check_error('project ledger')
 
+    def test_dieline(self):
+        self.change('04-结构与刀版/教学刀版/RTE.svg', 'id="CREASE"', 'id="BAD"')
+        self.check_error('dieline RTE')
+
+    def test_style_branches(self):
+        self.change('07-视觉风格库/white-index@v1/母版.zh.json',
+                    '"default_case": "main"', '"default_case": "missing"')
+        self.check_error('style profile')
+
+    def test_style_evidence(self):
+        self.change('07-视觉风格库/botanical-night@v1/master.en.json',
+                    '"source_case": "03-CASE-0001"', '"source_case": "09-CASE-0001"')
+        self.check_error('case evidence')
+
     def test_routes(self):
         results = candidates('白酒礼盒 结构 标签 成本 运输')
         self.assertTrue(all((ROOT / row['path']).is_file() for row in results))

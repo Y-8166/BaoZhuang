@@ -1,0 +1,4 @@
+case_id,row_id,value,unit,field,source_locator,qualifier
+04-CASE-0001,L1-1,磁吸硬盒,不适用,销售盒,Type,未给磁力
+04-CASE-0001,L1-2,定制定位件,不适用,内部组件,Journey 第2段,未给材质
+04-CASE-0001,L1-3,内外印刷,不适用,图文位置,Journey 第2段,无色版文件

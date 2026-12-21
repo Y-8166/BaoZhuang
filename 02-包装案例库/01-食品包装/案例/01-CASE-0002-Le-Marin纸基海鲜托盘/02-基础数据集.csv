@@ -1,0 +1,4 @@
+case_id,row_id,value,unit,field,source_locator,qualifier
+01-CASE-0002,L1-1,85,%,塑料用量降幅,第1页 Results,特定项目传统包装对照
+01-CASE-0002,L1-2,纸板底托与薄膜内衬,不适用,组成,第1页 Solutions,无各层质量
+01-CASE-0002,L1-3,连续封合边,不适用,密封界面,第2页 Solution,未给封宽

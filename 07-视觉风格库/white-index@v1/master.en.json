@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "task_type": "visual_style_cloning",
+  "locale": "en",
+  "style_profile": {
+    "id": "white-index",
+    "version": 1,
+    "name": "White Index",
+    "systems": {
+      "style_identity": {
+        "locked": [
+          "Use a clear white field, category color and original symbols for a family of packs."
+        ],
+        "adaptive": []
+      },
+      "color_system": {
+        "locked": [
+          "Let white dominate, with one category color per variant and a non-color cue."
+        ],
+        "adaptive": []
+      },
+      "lighting_system": {
+        "locked": [
+          "Light flat artwork evenly and show reflections only in separate sample views."
+        ],
+        "adaptive": []
+      },
+      "composition_system": {
+        "locked": [
+          "Align primary panels to a common origin and group the name and category mark."
+        ],
+        "adaptive": [
+          {
+            "id": "panel",
+            "cases": [
+              {
+                "id": "narrow",
+                "when": "Narrow side panel",
+                "use": "Stack action icons and keep each quantity with its unit."
+              },
+              {
+                "id": "main",
+                "when": "Main panel or other surface",
+                "use": "Group the category color and shape, reserving space for the name."
+              }
+            ],
+            "default_case": "main"
+          }
+        ]
+      },
+      "scale_system": {
+        "locked": [
+          "Keep the main marker larger than instruction icons and maintain hierarchy across variants."
+        ],
+        "adaptive": []
+      },
+      "painting_language": {
+        "locked": [
+          "Build icons with simple geometry and even strokes, keeping type legible."
+        ],
+        "adaptive": []
+      },
+      "edge_hierarchy": {
+        "locked": [
+          "Keep boundaries clean and ornament clear of small text."
+        ],
+        "adaptive": []
+      },
+      "finish_control": {
+        "locked": [
+          "Treat transparent gloss as a proposed finish and deliver its mask separately."
+        ],
+        "adaptive": []
+      },
+      "information_density": {
+        "locked": [
+          "Leave the front open and group specifications and instructions on a secondary panel."
+        ],
+        "adaptive": []
+      },
+      "material_system": {
+        "locked": [
+          "White is a visual target. Proof stock, white ink and varnish separately."
+        ],
+        "adaptive": []
+      },
+      "subject_system": {
+        "locked": [
+          "Base symbols on real categories or actions."
+        ],
+        "adaptive": []
+      },
+      "anchor_system": {
+        "locked": [
+          "Locate the name and category first, then show actions."
+        ],
+        "adaptive": []
+      },
+      "tension_system": {
+        "locked": [
+          "Focus attention with broad whitespace against a small color field."
+        ],
+        "adaptive": []
+      }
+    },
+    "negative_prompt": [
+      "Dense ornament",
+      "Glare over text",
+      "Copied typefaces or wordmarks"
+    ]
+  },
+  "theme": null,
+  "adaptation": [],
+  "format": {
+    "aspect_ratio": null,
+    "output_type": "single_image"
+  },
+  "packaging": {
+    "source_case": "03-CASE-0002",
+    "evidence_path": "03-茶叶包装/案例/03-CASE-0002-Teabox茶类识别系统/05-视觉编码分析.md",
+    "status": "study-only",
+    "verification": "untested",
+    "field_map": {
+      "style_identity": [
+        "style_identity"
+      ],
+      "color_system": [
+        "color_system",
+        "tension_system"
+      ],
+      "material_finish": [
+        "material_system",
+        "finish_control"
+      ],
+      "typography": [
+        "composition_system",
+        "anchor_system"
+      ],
+      "illustration_language": [
+        "painting_language",
+        "subject_system"
+      ],
+      "composition": [
+        "composition_system",
+        "scale_system"
+      ],
+      "texture": [
+        "edge_hierarchy",
+        "finish_control"
+      ],
+      "ornament_system": [
+        "subject_system",
+        "tension_system"
+      ],
+      "lighting": [
+        "lighting_system"
+      ],
+      "information_density": [
+        "information_density",
+        "anchor_system"
+      ]
+    }
+  }
+}

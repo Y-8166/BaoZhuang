@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="297mm" height="210mm" viewBox="0 0 297 210" font-family="Arial, sans-serif">
+<title>Glued tray / 108 x 70 x 24 mm / concept only</title>
+<g id="GLUE" inkscape:groupmode="layer" inkscape:label="GLUE / reference" fill="#fde9bf">
+<polygon points="40,72 43.36,54.72 60.64,54.72 63.4,72"/>
+<polygon points="40,142 43.36,159.28 60.64,159.28 63.4,142"/>
+<polygon points="172.6,72 175.36,54.72 192.64,54.72 196,72"/>
+<polygon points="172.6,142 175.36,159.28 192.64,159.28 196,142"/>
+</g>
+<g id="CUT" inkscape:groupmode="layer" inkscape:label="CUT" fill="none" stroke="#c63d37" stroke-width=".28" stroke-linejoin="round">
+<polygon points="40,72 43.36,54.72 60.64,54.72 63.4,72 64,72 64,48 172,48 172,72 172.6,72 175.36,54.72 192.64,54.72 196,72 196,142 192.64,159.28 175.36,159.28 172.6,142 172,142 172,166 64,166 64,142 63.4,142 60.64,159.28 43.36,159.28 40,142"/></g>
+<g id="CREASE" inkscape:groupmode="layer" inkscape:label="CREASE" fill="none" stroke="#146ba1" stroke-width=".26" stroke-dasharray="2.1 1.15">
+<polyline points="64,72 172,72"/>
+<polyline points="40,72 63.4,72"/>
+<polyline points="172.6,72 196,72"/>
+<polyline points="64,142 172,142"/>
+<polyline points="40,142 63.4,142"/>
+<polyline points="172.6,142 196,142"/>
+<polyline points="64,72 64,142"/>
+<polyline points="172,72 172,142"/>
+</g>
+<g id="NOTES" inkscape:groupmode="layer" inkscape:label="NOTES / non-production">
+<path d="M10 15 H287 M235 21 V193 M10 197 H287" stroke="#acc1c5" stroke-width=".24" fill="none"/>
+<text x="10" y="10" font-size="4" font-weight="700" text-anchor="start" fill="#173747">BAOZHUANG   /   PAPER STRUCTURES</text>
+<text x="287" y="10" font-size="3.4" font-weight="700" text-anchor="end" fill="#173747">STUDY    01    /    TRAY</text>
+<text x="118" y="107" font-size="3" font-weight="700" text-anchor="middle" fill="#486675">BASE</text>
+<text x="118" y="60" font-size="3" font-weight="700" text-anchor="middle" fill="#486675">BACK</text>
+<text x="118" y="154" font-size="3" font-weight="700" text-anchor="middle" fill="#486675">FRONT</text>
+<text x="52" y="107" font-size="3" font-weight="700" text-anchor="middle" fill="#486675">L</text>
+<text x="184" y="107" font-size="3" font-weight="700" text-anchor="middle" fill="#486675">R</text>
+<text x="240" y="33" font-size="8" font-weight="700" text-anchor="start" fill="#173747">TRAY</text>
+<text x="240" y="41" font-size="4" font-weight="400" text-anchor="start" fill="#21435a">Glued tray</text>
+<text x="240" y="56" font-size="2.85" font-weight="700" text-anchor="start" fill="#52717c">SCORE PITCH   /   mm</text>
+<text x="240" y="64" font-size="3.9" font-weight="400" text-anchor="start" fill="#21435a">W     108</text>
+<text x="240" y="71" font-size="3.9" font-weight="400" text-anchor="start" fill="#21435a">D      70</text>
+<text x="240" y="78" font-size="3.9" font-weight="400" text-anchor="start" fill="#21435a">H      24</text>
+<text x="240" y="92" font-size="2.85" font-weight="700" text-anchor="start" fill="#52717c">FLAT SIZE   /   mm</text>
+<text x="240" y="100" font-size="3.8" font-weight="400" text-anchor="start" fill="#21435a">156 x 118</text>
+<path d="M240 116 h12" stroke="#c63d37" stroke-width=".4"/><path d="M240 125 h12" stroke="#146ba1" stroke-width=".4" stroke-dasharray="2 1"/><rect x="240" y="132" width="12" height="4" fill="#fde9bf"/>
+<text x="256" y="117" font-size="3.3" font-weight="400" text-anchor="start" fill="#21435a">CUT</text>
+<text x="256" y="126" font-size="3.3" font-weight="400" text-anchor="start" fill="#21435a">CREASE</text>
+<text x="256" y="135" font-size="3.3" font-weight="400" text-anchor="start" fill="#21435a">GLUE AREA</text>
+<text x="240" y="153" font-size="3" font-weight="700" text-anchor="start" fill="#9e392f">ZERO CALIPER</text>
+<text x="240" y="160" font-size="3.2" font-weight="400" text-anchor="start" fill="#21435a">Fit test required</text>
+<text x="240" y="167" font-size="3.2" font-weight="400" text-anchor="start" fill="#21435a">No bleed or artwork</text>
+<text x="240" y="174" font-size="3.2" font-weight="400" text-anchor="start" fill="#21435a">Outside view</text>
+<text x="10" y="204" font-size="3.2" font-weight="700" text-anchor="start" fill="#173747">01   /   1:1    ·    PRINT AT 100%    /    NOT FOR PRODUCTION</text>
+<path d="M237 201 v4 m0 -2 h50 m0 -2 v4" stroke="#173747" stroke-width=".3"/>
+<text x="233" y="204" font-size="3.2" font-weight="400" text-anchor="end" fill="#173747">50 mm</text>
+</g>
+</svg>

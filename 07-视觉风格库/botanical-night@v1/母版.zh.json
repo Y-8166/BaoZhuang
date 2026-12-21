@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "task_type": "visual_style_cloning",
+  "locale": "zh-CN",
+  "style_profile": {
+    "id": "botanical-night",
+    "version": 1,
+    "name": "夜色植绘",
+    "systems": {
+      "style_identity": {
+        "locked": [
+          "以深色连续底面承托成组的原创植物图形。"
+        ],
+        "adaptive": []
+      },
+      "color_system": {
+        "locked": [
+          "近黑作底，绿色组织叶片，少量暖红引导视线。"
+        ],
+        "adaptive": []
+      },
+      "lighting_system": {
+        "locked": [
+          "表现平面原稿，避免用镜头光斑营造印刷质感。"
+        ],
+        "adaptive": []
+      },
+      "composition_system": {
+        "locked": [
+          "植物沿一侧边缘聚拢，中部保留完整识别区域。"
+        ],
+        "adaptive": [
+          {
+            "id": "panel",
+            "cases": [
+              {
+                "id": "narrow",
+                "when": "窄侧面",
+                "use": "只延续一条主枝，避开接缝与说明区。"
+              },
+              {
+                "id": "main",
+                "when": "主要展示面或其他面",
+                "use": "将叶群收在外侧，给品名保留连续底色。"
+              }
+            ],
+            "default_case": "main"
+          }
+        ]
+      },
+      "scale_system": {
+        "locked": [
+          "一组大轮廓统领小枝叶，细节不得平均散布。"
+        ],
+        "adaptive": []
+      },
+      "painting_language": {
+        "locked": [
+          "用完整色块和少量叶脉线概括，保持干净边界。"
+        ],
+        "adaptive": []
+      },
+      "edge_hierarchy": {
+        "locked": [
+          "外轮廓清晰，内部低对比纹理从简。"
+        ],
+        "adaptive": []
+      },
+      "finish_control": {
+        "locked": [
+          "只在视觉焦点保留细节，折边处收束线条。"
+        ],
+        "adaptive": []
+      },
+      "information_density": {
+        "locked": [
+          "密集叶群与空白区相邻，说明集中到次级面。"
+        ],
+        "adaptive": []
+      },
+      "material_system": {
+        "locked": [
+          "深色以平面色块表达，未核工艺不模拟真实金属箔。"
+        ],
+        "adaptive": []
+      },
+      "subject_system": {
+        "locked": [
+          "选与主题相关的植物结构，避免暗示产品含有未确认成分。"
+        ],
+        "adaptive": []
+      },
+      "anchor_system": {
+        "locked": [
+          "先读主体识别区，再看植物母题和系列差异。"
+        ],
+        "adaptive": []
+      },
+      "tension_system": {
+        "locked": [
+          "用明暗反差定焦点，红与绿不能独自承担分类。"
+        ],
+        "adaptive": []
+      }
+    },
+    "negative_prompt": [
+      "满版碎花",
+      "拟真金箔噪点",
+      "复制原商标或专有花纹"
+    ]
+  },
+  "theme": null,
+  "adaptation": [],
+  "format": {
+    "aspect_ratio": null,
+    "output_type": "single_image"
+  },
+  "packaging": {
+    "source_case": "03-CASE-0001",
+    "evidence_path": "03-茶叶包装/案例/03-CASE-0001-Vox-Tea反插茶盒/05-视觉编码分析.md",
+    "status": "study-only",
+    "verification": "untested",
+    "field_map": {
+      "style_identity": [
+        "style_identity"
+      ],
+      "color_system": [
+        "color_system",
+        "tension_system"
+      ],
+      "material_finish": [
+        "material_system",
+        "finish_control"
+      ],
+      "typography": [
+        "composition_system",
+        "anchor_system"
+      ],
+      "illustration_language": [
+        "painting_language",
+        "subject_system"
+      ],
+      "composition": [
+        "composition_system",
+        "scale_system"
+      ],
+      "texture": [
+        "edge_hierarchy",
+        "finish_control"
+      ],
+      "ornament_system": [
+        "subject_system",
+        "tension_system"
+      ],
+      "lighting": [
+        "lighting_system"
+      ],
+      "information_density": [
+        "information_density",
+        "anchor_system"
+      ]
+    }
+  }
+}

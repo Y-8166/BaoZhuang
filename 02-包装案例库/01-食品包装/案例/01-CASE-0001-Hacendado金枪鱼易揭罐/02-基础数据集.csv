@@ -1,0 +1,4 @@
+case_id,row_id,value,unit,field,source_locator,qualifier
+01-CASE-0001,L1-1,150 × 65,mm,罐体标示规格,Hacendado 规格段,按原文顺序，不作公差
+01-CASE-0001,L1-2,钢环与箔,不适用,初始封端,PeelSeam 结构段,热封后卷封
+01-CASE-0001,L1-3,塑料盖,不适用,复闭附件,Hacendado 规格段,不等同原密封

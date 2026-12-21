@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "task_type": "visual_style_cloning",
+  "locale": "en",
+  "style_profile": {
+    "id": "botanical-night",
+    "version": 1,
+    "name": "Botanical Night",
+    "systems": {
+      "style_identity": {
+        "locked": [
+          "Use original grouped botanical forms on a continuous dark ground."
+        ],
+        "adaptive": []
+      },
+      "color_system": {
+        "locked": [
+          "Use near-black as the ground, green for leaves and a small warm red accent."
+        ],
+        "adaptive": []
+      },
+      "lighting_system": {
+        "locked": [
+          "Show flat artwork free of simulated lens flare."
+        ],
+        "adaptive": []
+      },
+      "composition_system": {
+        "locked": [
+          "Cluster botanicals along one edge and reserve a clear central area."
+        ],
+        "adaptive": [
+          {
+            "id": "panel",
+            "cases": [
+              {
+                "id": "narrow",
+                "when": "Narrow side panel",
+                "use": "Continue a single stem clear of seams and instructions."
+              },
+              {
+                "id": "main",
+                "when": "Main panel or other surface",
+                "use": "Keep foliage at the outside and reserve plain ground for the name."
+              }
+            ],
+            "default_case": "main"
+          }
+        ]
+      },
+      "scale_system": {
+        "locked": [
+          "Use one dominant silhouette with subordinate foliage."
+        ],
+        "adaptive": []
+      },
+      "painting_language": {
+        "locked": [
+          "Build broad flat shapes with a few vein lines and clean boundaries."
+        ],
+        "adaptive": []
+      },
+      "edge_hierarchy": {
+        "locked": [
+          "Keep outer edges sharp and internal markings quiet."
+        ],
+        "adaptive": []
+      },
+      "finish_control": {
+        "locked": [
+          "Detail the focal area and simplify lines at folds."
+        ],
+        "adaptive": []
+      },
+      "information_density": {
+        "locked": [
+          "Contrast a dense leaf cluster with empty space and group instructions on a secondary panel."
+        ],
+        "adaptive": []
+      },
+      "material_system": {
+        "locked": [
+          "Render dark areas as flat ink shapes and avoid unverified metallic effects."
+        ],
+        "adaptive": []
+      },
+      "subject_system": {
+        "locked": [
+          "Choose relevant botanical structures without suggesting unconfirmed ingredients."
+        ],
+        "adaptive": []
+      },
+      "anchor_system": {
+        "locked": [
+          "Lead from the identification zone to the motif and variant cue."
+        ],
+        "adaptive": []
+      },
+      "tension_system": {
+        "locked": [
+          "Focus with value contrast and support red-green coding with a second cue."
+        ],
+        "adaptive": []
+      }
+    },
+    "negative_prompt": [
+      "All-over tiny florals",
+      "Photoreal foil noise",
+      "Copied marks or proprietary motifs"
+    ]
+  },
+  "theme": null,
+  "adaptation": [],
+  "format": {
+    "aspect_ratio": null,
+    "output_type": "single_image"
+  },
+  "packaging": {
+    "source_case": "03-CASE-0001",
+    "evidence_path": "03-茶叶包装/案例/03-CASE-0001-Vox-Tea反插茶盒/05-视觉编码分析.md",
+    "status": "study-only",
+    "verification": "untested",
+    "field_map": {
+      "style_identity": [
+        "style_identity"
+      ],
+      "color_system": [
+        "color_system",
+        "tension_system"
+      ],
+      "material_finish": [
+        "material_system",
+        "finish_control"
+      ],
+      "typography": [
+        "composition_system",
+        "anchor_system"
+      ],
+      "illustration_language": [
+        "painting_language",
+        "subject_system"
+      ],
+      "composition": [
+        "composition_system",
+        "scale_system"
+      ],
+      "texture": [
+        "edge_hierarchy",
+        "finish_control"
+      ],
+      "ornament_system": [
+        "subject_system",
+        "tension_system"
+      ],
+      "lighting": [
+        "lighting_system"
+      ],
+      "information_density": [
+        "information_density",
+        "anchor_system"
+      ]
+    }
+  }
+}

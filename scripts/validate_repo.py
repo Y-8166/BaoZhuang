@@ -9,6 +9,11 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+if __package__:
+    from .check_assets import check_assets
+else:
+    from check_assets import check_assets
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -233,6 +238,7 @@ def validate(root=ROOT):
                 issues.append(f'project folder: {folder.name}')
     if sorted(ids) != sorted(folders) or len(set(ids)) != len(ids):
         issues.append('project ledger mismatch')
+    issues.extend(check_assets(root, index))
     return issues
 
 
@@ -242,4 +248,4 @@ if __name__ == '__main__':
         print('ERROR:', error)
     if errors:
         raise SystemExit(1)
-    print('OK: required files, numbering, local links, cases, tables and project ledger.')
+    print('OK: required files, numbering, local links, cases, diagrams, styles, tables and project ledger.')
