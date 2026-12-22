@@ -1,0 +1,12 @@
+sku,role_id,level,status,structure_version,visual_version,deliverable,source_ref,evidence_ref,reviewer,checked_at,notes
+JX-01,product,课程概念,已产出,R02,R02,定位、SKU 假设与两案比较,private:古井井序-酒瓶与包装设计全案-R02.pdf,,,,PDF 2–4页；市场与规格尚待确认
+JX-01,bottle,课程概念,已产出,R02,R02,瓶型模型与正侧顶轮廓,private:古井井序-酒瓶与包装设计全案-R02.pdf,,,,PDF 5–6/10页；外观模型，无内腔，背视及原图叠合待复核
+JX-01,closure,课程概念,已产出,R02,R02,口盖原理示意,private:古井井序-酒瓶与包装设计全案-R02.pdf,,,,PDF 7页；非可加工图，螺纹及密封待验证
+JX-01,decoration,课程概念,未检查,R02,R02,瓶标及两盒面试排,private:古井井序-酒瓶与包装设计全案-R02.pdf,,,,PDF 8/11/14–15页；正式原字标、授权和真实源稿定位待补
+JX-01,insert,课程概念,已产出,R02,R02,托及定位装配示意,private:古井井序-酒瓶与包装设计全案-R02.pdf,,,,PDF 16–17页；实物适配待核
+JX-01,box_a,课程概念,已产出,R02,R02,A 开窗折叠盒与刀版示意,private:古井井序-酒瓶与包装设计全案-R02.pdf,,,,PDF 12/15–16页；未补厚度、出血且不可制版
+JX-01,box_b,课程概念,已产出,R02,R02,B 天地盖、内托与开合示意,private:古井井序-酒瓶与包装设计全案-R02.pdf,,,,PDF 13/15/17页；非等比示意，待做白样
+JX-01,transport,课程概念,已产出,R02,R02,尺寸推演及后续运输计划,private:古井井序-酒瓶与包装设计全案-R02.pdf,,,,PDF 17/19页；未做实际运输验证
+JX-01,photography,课程概念,未检查,R02,R02,概念效果与传播试排,private:古井井序-酒瓶与包装设计全案-R02.pdf,,,,PDF 5/18页；同模型多视角与细节摄影尚需对照
+JX-01,sources,课程概念,未检查,R02,R02,已存在 R02 压缩源档与离线旋转预览,private:井序-瓶型模型与包装源档-R02.zip,,,,仅核验文件元数据；源档内部格式与权限、同版关系未检查
+JX-01,risks,课程概念,已产出,R02,R02,缺口及下一版工作清单,00-项目说明.md,,,,所有物理门禁未检查，待实际验证

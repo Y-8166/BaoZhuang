@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate the packaging design knowledge base (no third-party packages)."""
 from __future__ import annotations
+import argparse
 import csv
 import io
 import json
@@ -11,8 +12,10 @@ from urllib.parse import unquote, urlparse
 
 if __package__:
     from .check_assets import check_assets
+    from .check_full_project import check_full_project, declared_scope, FIELDS, load_csv
 else:
     from check_assets import check_assets
+    from check_full_project import check_full_project, declared_scope, FIELDS, load_csv
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -28,16 +31,17 @@ MODULE_DIRS = [
 EXPECTED = {
     '00-包装设计链路': ['README.md', '01-跨系统协同与调度.md', '02-项目全流程与记录模板.md',
                   '03-验收与经验回写.md', '04-设计规范与数字资产前置原则.md',
-                  '05-判型与资料血缘速查.md'],
+                  '05-判型与资料血缘速查.md', '08-白酒全案专项执行规范.md'],
     '01-包装类型与结构': ['README.md'],
     '02-包装案例库': ['README.md'],
     '03-包装材料': ['README.md'],
-    '04-结构与刀版': ['README.md'],
+    '04-结构与刀版': ['README.md', '白酒瓶型与装配接口.md'],
     '05-印刷工艺与表面处理': ['README.md'],
     '06-视觉设计与法规标注': ['README.md'],
-    '07-视觉风格库': ['README.md'],
-    '08-包装评估与测试': ['README.md'],
+    '07-视觉风格库': ['README.md', '个人设计偏好档案.md', '产品效果图与视觉迭代规范.md'],
+    '08-包装评估与测试': ['README.md', '视觉设计人工评价表.csv'],
     '09-法规与标准库': ['README.md'],
+    '10-项目阶段模板': ['白酒全案交付矩阵.md', '白酒项目版本与验收模板.csv'],
     '99-包装设计项目': ['00-项目索引与建档规范.md', '01-交付清单模板.md',
                   '02-人机协作与提示词日志模板.md'],
 }
@@ -234,16 +238,47 @@ def validate(root=ROOT):
         if folder.is_dir():
             require(folder / '00-项目说明.md')
             folders.append(folder.name[:12])
+            if declared_scope(folder):
+                issues.extend(check_full_project(folder))
             if not re.fullmatch(r'PROJECT-\d{4}-.+', folder.name):
                 issues.append(f'project folder: {folder.name}')
     if sorted(ids) != sorted(folders) or len(set(ids)) != len(ids):
         issues.append('project ledger mismatch')
+    # The specialist template contains field names only, not fabricated project data.
+    try:
+        template = load_csv(root / '10-项目阶段模板/白酒项目版本与验收模板.csv', FIELDS)
+        if template:
+            issues.append('full project CSV template must contain no project facts')
+    except (OSError, ValueError, csv.Error) as exc:
+        issues.append(f'full project CSV template: {exc}')
+    try:
+        visual_fields = '维度 证据 1分 3分 5分 项目或案例 SKU与版本 人工实评 状态 依据与反例 评估者 日期 改进与复核'.split()
+        visual = load_csv(score / '视觉设计人工评价表.csv', visual_fields)
+        expected = set('原创性 品牌识别 视觉层级 构成张力 材质可信度 摄影表现 系列一致性 设计延展'.split())
+        if len(visual) != 8 or {r['维度'] for r in visual} != expected:
+            issues.append('visual rubric dimensions')
+        for row in visual:
+            if not all(row[k] for k in visual_fields[:5]) or row['状态'] != '未检查' or any(row[k] for k in visual_fields[5:8] + visual_fields[9:]):
+                issues.append(f'visual rubric template drift: {row["维度"]}')
+    except (OSError, ValueError, csv.Error) as exc:
+        issues.append(f'visual rubric CSV: {exc}')
     issues.extend(check_assets(root, index))
     return issues
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--project', help='Check the delivery completeness of one declared full project ID')
+    args = parser.parse_args()
     errors = validate()
+    if args.project:
+        if not re.fullmatch(r'PROJECT-\d{4}', args.project):
+            parser.error('expected PROJECT-xxxx')
+        matches = list((ROOT / MODULE_DIRS[-1]).glob(args.project + '-*'))
+        if len(matches) != 1 or not declared_scope(matches[0]):
+            parser.error('no unique declared full project')
+        errors.extend(check_full_project(matches[0], delivery=True))
+        errors = list(dict.fromkeys(errors))
     for error in errors:
         print('ERROR:', error)
     if errors:

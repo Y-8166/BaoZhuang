@@ -1,0 +1,9 @@
+gate_id,sku,structure_version,visual_version,check_result,evidence_ref,reviewer,checked_at,notes
+G01,JX-01,R02,R02,未检查,,,,任务合同未最终签认
+G02,JX-01,R02,R02,未检查,,,,授权和来源待核
+G03,JX-01,R02,R02,未检查,,,,两案未最终确认
+G04,JX-01,R02,R02,未检查,,,,真实装配图与公差待核
+G05,JX-01,R02,R02,未检查,,,,未人工结构前检
+G06,JX-01,R02,R02,未检查,,,,正式文案及字标待核
+G07,JX-01,R02,R02,未检查,,,,未做实样签认
+G08,JX-01,R02,R02,未检查,,,,无生产委托和首件

@@ -4,8 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.recommend_design import candidates
+from scripts.recommend_design import candidates, FULL_ROUTES, FULL_ROLES
 from scripts.validate_repo import ROOT, validate
+from scripts.check_full_project import check_full_project
+import csv
 
 
 class ValidationTests(unittest.TestCase):
@@ -80,6 +82,76 @@ class ValidationTests(unittest.TestCase):
         results = candidates('白酒礼盒 结构 标签 成本 运输')
         self.assertTrue(all((ROOT / row['path']).is_file() for row in results))
         self.assertTrue(any('02-CASE-0001' in row['path'] for row in results))
+
+    def test_full_routes(self):
+        for q in ('白酒包装全案设计', '井序产品全案', '双方案酒瓶礼盒'):
+            res = candidates(q)
+            self.assertEqual(res[0]['required_roles'], FULL_ROLES)
+            self.assertEqual(res[0]['scope'], '白酒全案')
+            self.assertTrue(set(x[0] for x in FULL_ROUTES) <= {x['path'] for x in res})
+        res = candidates('商业量产 白酒全案')
+        self.assertIn('production_evidence', res[0]['required_roles'])
+
+    def test_partial_routes(self):
+        for q in ('仅瓶身效果图', '更换瓶盖颜色', '白酒全案仅瓶身效果图'):
+            res = candidates(q)
+            self.assertFalse(any(r.get('scope') == '白酒全案' for r in res))
+            self.assertTrue(all(r['path'].startswith('07-') for r in res))
+
+    def full_folder(self):
+        return self.root / '99-包装设计项目/PROJECT-0001-井序'
+
+    def rewrite_csv(self, name, transform):
+        path = self.full_folder() / name
+        with path.open(encoding='utf-8', newline='') as f:
+            reader = csv.DictReader(f)
+            rows, names = list(reader), reader.fieldnames
+        with path.open('w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=names)
+            w.writeheader()
+            w.writerows(transform(rows))
+
+    def test_draft_is_not_delivery(self):
+        self.assertEqual(validate(self.root), [])
+        self.assertTrue(any('unfulfilled role' in e for e in check_full_project(self.full_folder(), delivery=True)))
+
+    def test_missing_full_role(self):
+        self.rewrite_csv('白酒全案清单.csv', lambda rows: [r for r in rows if r['role_id'] != 'closure'])
+        self.assertTrue(any('missing role JX-01/closure' in e for e in check_full_project(self.full_folder(), delivery=True)))
+
+    def test_version_drift(self):
+        self.change('99-包装设计项目/PROJECT-0001-井序/白酒全案清单.csv', 'R02,R02', 'R01,R02')
+        self.check_error('version or level drift')
+
+    def test_missing_source(self):
+        self.rewrite_csv('白酒全案清单.csv', lambda rows: [
+            dict(r, source_ref='missing.svg') if r['role_id'] == 'bottle' else r for r in rows])
+        self.check_error('missing deliverable/source')
+
+    def test_fake_gate_pass(self):
+        for gate in ('G05','G07','G08'):
+            self.rewrite_csv('门禁记录.csv', lambda rows: [
+                dict(r, check_result='通过') if r['gate_id'] == gate else r for r in rows])
+            self.check_error('gate approval without evidence/signoff')
+            self.check_error('concept cannot pass physical gate')
+
+    def test_fake_role_pass(self):
+        self.rewrite_csv('白酒全案清单.csv', lambda rows: [
+            dict(r, status='通过') if r['role_id'] == 'bottle' else r for r in rows])
+        self.check_error('pass without evidence')
+
+    def test_missing_declared_sku(self):
+        self.change('99-包装设计项目/PROJECT-0001-井序/00-项目说明.md', 'sku_ids: JX-01', 'sku_ids: JX-01 JX-02')
+        self.assertTrue(any('missing declared SKU JX-02' in e for e in check_full_project(self.full_folder(), delivery=True)))
+
+    def test_incomplete_cannot_be_delivered(self):
+        self.change('99-包装设计项目/PROJECT-0001-井序/00-项目说明.md', 'status: 设计中', 'status: 已交付')
+        self.check_error('unfulfilled role')
+
+    def test_visual_score_template(self):
+        self.change('08-包装评估与测试/视觉设计人工评价表.csv', '摄影表现,', '错误维度,')
+        self.check_error('visual rubric dimensions')
+
 
 
 if __name__ == '__main__':
