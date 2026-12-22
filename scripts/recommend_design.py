@@ -20,6 +20,9 @@ ROUTES = [
     ('白底色标 系列识别 white-index', '07-视觉风格库/white-index@v1/README.md', '类别色与图标研究'),
     ('印刷 印前 工艺 烫 击凸 uv 覆膜 专色 柔印 丝印 凹印 色差 成本 报价 量产 磨砂', '05-印刷工艺与表面处理/README.md', '按基材、数量与签样条件询价'),
     ('视觉 品牌 字体 色彩 版式 插画 条码 标签 标注 礼盒 sku 货架', '06-视觉设计与法规标注/README.md', '逐面检查识别与文案'),
+    ('效果图 渲染 摄影 机位 材质探索', '07-视觉风格库/产品效果图与视觉迭代规范.md', '锁定主体与单变量视觉比较'),
+    ('设计习惯 个人审美 个人风格', '07-视觉风格库/个人设计偏好档案.md', '按项目启用，保留本次确认项'),
+    ('视觉评分 审美评价 画面质审', '08-包装评估与测试/视觉设计人工评价表.csv', '独立人工视觉评价，不放行工程'),
     ('风格 style 母版', '07-视觉风格库/README.md', '分离固定关系与可调参数'),
     ('评估 评分 打样 测试 货架 运输 堆码 密封 快递 量产 跌落', '08-包装评估与测试/README.md', '分开记录人工评价与验证'),
     ('法规 标注 标签 条码 gb 合规 标准 酒 食品 接触 过度包装 茶叶 营养', '09-法规与标准库/README.md', '核对目标市场、产品类别和生效日期'),
@@ -28,12 +31,59 @@ ROUTES = [
 ]
 
 
+FULL_ROUTES = [
+    ('00-包装设计链路/08-白酒全案专项执行规范.md', '专项合同与七阶段'),
+    ('00-包装设计链路/02-项目全流程与记录模板.md', '原门禁和回退规则'),
+    ('10-项目阶段模板/01-立项调研/README.md', '目标受众、SKU 与范围'),
+    ('10-项目阶段模板/02-定位与策略/README.md', '主题与两案选择依据'),
+    ('02-包装案例库/README.md', '公开研究案例与证据'),
+    ('03-包装材料/README.md', '材料及食品接触证据'),
+    ('04-结构与刀版/白酒瓶型与装配接口.md', '瓶、盖、托、盒及运输接口'),
+    ('04-结构与刀版/README.md', '尺寸链及刀版'),
+    ('06-视觉设计与法规标注/README.md', '逐面信息与品牌'),
+    ('07-视觉风格库/个人设计偏好档案.md', '按需启用个人偏好'),
+    ('07-视觉风格库/风格档案模板.md', 'VSCF 风格取样与锁定'),
+    ('07-视觉风格库/产品效果图与视觉迭代规范.md', '效果图质审'),
+    ('05-印刷工艺与表面处理/README.md', 'CMF、工艺与签样'),
+    ('08-包装评估与测试/视觉设计人工评价表.csv', '视觉人工评价'),
+    ('08-包装评估与测试/03-实样与运输验证.md', '实样、运输及门禁证据'),
+    ('09-法规与标准库/README.md', '合规核查'),
+    ('10-项目阶段模板/白酒全案交付矩阵.md', '必查角色与级别'),
+    ('10-项目阶段模板/白酒项目版本与验收模板.csv', '部件清单与版本证据'),
+    ('99-包装设计项目/00-项目索引与建档规范.md', '真实项目登记'),
+    ('99-包装设计项目/01-交付清单模板.md', '交付清点和遗留项'),
+]
+FULL_ROLES = ['product', 'bottle', 'closure', 'decoration', 'insert',
+              'box_a', 'box_b', 'transport', 'photography', 'sources', 'risks']
+
+
+def is_baijiu_full(q):
+    # Explicit scope limits take precedence over a mention of the parent project.
+    if any(x in q for x in ('仅', '只改', '只做', '只要', '单项', '更换瓶盖颜色')):
+        return False
+    liquor = any(x in q for x in ('白酒', '井序', '酒瓶', '古井', '贡酒'))
+    complete = any(x in q for x in ('全案', '完整产品', '整套包装', '双方案'))
+    return liquor and complete
+
+
 def candidates(query):
     q = query.lower()
     results = []
+    if is_baijiu_full(q):
+        level = next((v for v in ('商业量产', '实样研究', '课程概念') if v in q), '待确认')
+        roles = FULL_ROLES + (['sample_evidence'] if level in ('实样研究', '商业量产') else []) + (
+            ['production_evidence'] if level == '商业量产' else [])
+        results = [dict(path=path, reason=reason, hits=['白酒全案']) for path, reason in FULL_ROUTES]
+        results[0].update(scope='白酒全案', level=level, required_roles=roles)
+    elif any(x in q for x in ('更换瓶盖颜色', '仅瓶身效果图', '瓶身效果图', '瓶盖颜色')):
+        # The visual modification route is deliberately bounded, not a full project.
+        results = [
+            dict(path='07-视觉风格库/产品效果图与视觉迭代规范.md', reason='局部改动，保留原瓶型、视角及未指定参数', hits=['局部视觉']),
+            dict(path='07-视觉风格库/个人设计偏好档案.md', reason='锁定参考和变更范围', hits=['局部视觉'])]
+        return results
     for words, path, reason in ROUTES:
         hits = [s for s in words.split() if (s in q.split() if s == 'ste' else s in q)]
-        if hits:
+        if hits and not any(row['path'] == path for row in results):
             results.append(dict(path=path, reason=reason, hits=hits))
     with (CASE / '案例索引.csv').open(encoding='utf-8-sig', newline='') as stream:
         for row in csv.DictReader(stream):
@@ -82,6 +132,10 @@ def self_test():
         '白底色标': ['07-视觉风格库/white-index'],
         '磁吸硬盒': ['02-包装案例库/04-'],
         'zzzz': ['README.md'],
+        '白酒包装全案设计': ['00-包装设计链路/08-', '07-视觉风格库/个人', '10-项目阶段模板/白酒', '99-'],
+        '井序产品全案': ['00-包装设计链路/08-', '04-结构与刀版/白酒'],
+        '双方案酒瓶礼盒': ['00-包装设计链路/08-', '10-项目阶段模板/白酒'],
+        '仅瓶身效果图': ['07-视觉风格库/产品效果图'],
     }
     for query, prefixes in cases.items():
         found = recommend(query)
@@ -91,7 +145,12 @@ def self_test():
     for _, ref, _ in ROUTES:
         if not (ROOT / ref).is_file():
             raise FileNotFoundError(ref)
-    print(f'OK: {len(cases)} queries, {len(ROUTES)} routes.')
+    for ref, _ in FULL_ROUTES:
+        if not (ROOT / ref).is_file():
+            raise FileNotFoundError(ref)
+    for query in ('仅瓶身效果图', '更换瓶盖颜色', '白酒全案仅瓶身效果图'):
+        assert not any(p.startswith('00-') or p.startswith('99-') for p in recommend(query)), query
+    print(f'OK: {len(cases)} queries, {len(ROUTES)} general routes, {len(FULL_ROUTES)} full routes.')
 
 
 if __name__ == '__main__':
