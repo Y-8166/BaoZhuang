@@ -7,7 +7,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CASE = ROOT / '02-包装案例库'
+VISUAL_GUIDE = '00-包装设计链路/09-包装视觉设计工作路线.md'
+ARTWORK = '06-视觉设计与法规标注/从草图到系列平面稿.md'
+PRESENTATION = '10-项目阶段模板/04-视觉设计/视觉提案与展板交付.md'
+LIGHTING = '07-视觉风格库/包装效果图布光与镜头实作.md'
+IDEATION = '10-项目阶段模板/02-定位与策略/从产品依据到包装形态.md'
+# Small selection of documented examples, never a legal product classification.
+BAIJIU_EXAMPLES = {'02-CASE-' + n for n in ('0004', '0007', '0023', '0031')}
+
+RESEARCH = '10-项目阶段模板/02-定位与策略/调研与灵感提炼.md'
+FORM = '10-项目阶段模板/03-结构设计/形态草图与选型.md'
+DRAWINGS = '10-项目阶段模板/04-视觉设计/图纸与效果图核对.md'
+
 ROUTES = [
+    ('灵感 调研分析 竞品分析 设计理念 情绪板 意向板', RESEARCH, '从观察提炼灵感并解释设计取舍'),
+    ('草图 形态设计 瓶型设计 轮廓 造型设计 形态推敲', FORM, '剪影发散、体块与截面收敛'),
+    ('三视图 正投影 俯视图 顶底图 爆炸图 图纸核对 展开图 平面图 出图清单', DRAWINGS, '核对平面、正交、展开与展示视图'),
+    ('包装设计 包装视觉 视觉设计 设计链路 设计流程 包装全案', VISUAL_GUIDE, '按本轮范围选择起点与交付'),
+    ('展板 作品集 提案汇报 视觉提案 排展板', PRESENTATION, '组合主图、对照、展开与交付文件'),
+    ('平面图 平面稿 主视觉 字标 瓶标 酒标 排版 版式图 系列设计 系列视觉 同龙 年份原浆 可印区 正背面', ARTWORK, '从黑白草图到跨面与跨款对照'),
+    ('造型推导 主题推导 文化转译 设计草图 创意方向 造型草图', IDEATION, '推导造型并比较候选'),
+    ('布光 灯位 水纹 透射 厚玻璃 精修 镜头 效果图', LIGHTING, '搭建可复核的拍摄对照'),
     ('流程 关口 门禁 变更 验收', '00-包装设计链路/02-项目全流程与记录模板.md', '确定交付级别和放行证据'),
     ('立项 调研 受众 选题 场景', '10-项目阶段模板/01-立项调研/README.md', '定义 SKU、任务与渠道'),
     ('定位 策略 许可 来源', '10-项目阶段模板/02-定位与策略/README.md', '比较同口径候选并核实来源'),
@@ -38,13 +58,20 @@ FULL_ROUTES = [
     ('10-项目阶段模板/01-立项调研/README.md', '目标受众、SKU 与范围'),
     ('10-项目阶段模板/02-定位与策略/README.md', '主题与两案选择依据'),
     ('02-包装案例库/README.md', '公开研究案例与证据'),
+    (VISUAL_GUIDE, '视觉任务分流'),
+    (RESEARCH, '分析与灵感来源'),
+    (IDEATION, '草图与候选选择'),
+    (FORM, '形态推敲与选型'),
     ('03-包装材料/README.md', '材料及食品接触证据'),
     ('04-结构与刀版/白酒瓶型与装配接口.md', '瓶、盖、托、盒及运输接口'),
     ('04-结构与刀版/README.md', '尺寸链及刀版'),
+    (ARTWORK, '主展示面与系列母稿'),
+    (DRAWINGS, '平面、三视、成型和镜头对位'),
     ('06-视觉设计与法规标注/README.md', '逐面信息与品牌'),
     ('07-视觉风格库/个人设计偏好档案.md', '按需启用个人偏好'),
     ('07-视觉风格库/风格档案模板.md', 'VSCF 风格取样与锁定'),
     ('07-视觉风格库/产品效果图与视觉迭代规范.md', '效果图质审'),
+    (LIGHTING, '同版材质与镜头对照'),
     ('05-印刷工艺与表面处理/README.md', 'CMF、工艺与签样'),
     ('08-包装评估与测试/视觉设计人工评价表.csv', '视觉人工评价'),
     ('08-包装评估与测试/03-实样与运输验证.md', '实样、运输及门禁证据'),
@@ -53,17 +80,23 @@ FULL_ROUTES = [
     ('10-项目阶段模板/白酒全案交付矩阵.md', '必查角色与级别'),
     ('10-项目阶段模板/白酒项目版本与验收模板.csv', '部件清单与版本证据'),
     ('99-包装设计项目/00-项目索引与建档规范.md', '真实项目登记'),
+    (PRESENTATION, '按需求制作展板或提案'),
     ('99-包装设计项目/01-交付清单模板.md', '交付清点和遗留项'),
 ]
 FULL_ROLES = ['product', 'bottle', 'closure', 'decoration', 'insert',
               'box_a', 'box_b', 'transport', 'photography', 'sources', 'risks']
 
 
+def limited(q):
+    return any(x in q.replace('不仅', '') for x in (
+        '仅', '只改', '只做', '只要', '只出', '单项', '更换瓶盖颜色'))
+
+
 def is_baijiu_full(q):
     # Explicit scope limits take precedence over a mention of the parent project.
-    if any(x in q for x in ('仅', '只改', '只做', '只要', '单项', '更换瓶盖颜色')):
+    if limited(q):
         return False
-    liquor = any(x in q for x in ('白酒', '井序', '酒瓶', '古井', '贡酒'))
+    liquor = any(x in q for x in ('白酒', '井序', '酒瓶', '古井', '贡酒', '年份原浆'))
     complete = any(x in q for x in ('全案', '完整产品', '整套包装', '双方案'))
     return liquor and complete
 
@@ -71,17 +104,25 @@ def is_baijiu_full(q):
 def candidates(query):
     q = query.lower()
     results = []
+    drawing_request = any(x in q for x in ('平面图', '三视图', '展开图', '草图', '平面稿', '形态设计'))
+    presentation_request = any(x in q for x in ('展板', '作品集', '视觉提案'))
+    photo_request = any(x in q for x in ('效果图', '渲染', '布光', '水纹', '精修', '机位', '灯光'))
     if is_baijiu_full(q):
         level = next((v for v in ('商业量产', '实样研究', '课程概念') if v in q), '待确认')
         roles = FULL_ROLES + (['sample_evidence'] if level in ('实样研究', '商业量产') else []) + (
             ['production_evidence'] if level == '商业量产' else [])
         results = [dict(path=path, reason=reason, hits=['白酒全案']) for path, reason in FULL_ROUTES]
         results[0].update(scope='白酒全案', level=level, required_roles=roles)
-    elif any(x in q for x in ('更换瓶盖颜色', '仅瓶身效果图', '瓶身效果图', '瓶盖颜色')):
+    elif limited(q) and presentation_request and not (drawing_request or photo_request):
+        return [dict(path=PRESENTATION, reason='复用确认稿制作展示版', hits=['展示交付'])]
+    elif not (drawing_request or presentation_request) and (
+            any(x in q for x in ('瓶身效果图', '瓶盖颜色')) or (limited(q) and photo_request)):
         # The visual modification route is deliberately bounded, not a full project.
         results = [
             dict(path='07-视觉风格库/产品效果图与视觉迭代规范.md', reason='局部改动，保留原瓶型、视角及未指定参数', hits=['局部视觉']),
             dict(path='07-视觉风格库/个人设计偏好档案.md', reason='锁定参考和变更范围', hits=['局部视觉'])]
+        if photo_request:
+            results.append(dict(path=LIGHTING, reason='同机位检查局部变化', hits=['镜头']))
         return results
     for words, path, reason in ROUTES:
         hits = [s for s in words.split() if (s in q.split() if s == 'ste' else s in q)]
@@ -104,7 +145,12 @@ def candidates(query):
                 keys.append('rte')
             if row['case_id'] == '04-CASE-0001':
                 keys.append('nemah')
-            if any(t in q for t in ('白酒', '酒瓶', '酒水')) and row['structure_primary'] == 'S03':
+            specific = row['case_id'].lower() in q or row['title'].lower() in q
+            if '白酒' in q and '跨品类' not in q and not specific:
+                if row['case_id'] not in BAIJIU_EXAMPLES:
+                    continue
+                keys.append('白酒')
+            elif any(t in q for t in ('酒瓶', '酒水', '白酒')) and row['structure_primary'] == 'S03':
                 keys.append('酒')
             if '环保' in q and '13' in row['topics'].split('/'):
                 keys.append('环保')
@@ -113,6 +159,10 @@ def candidates(query):
                 results.append(dict(path=CASE.name + '/' + row['path'], hits=hits,
                                     reason=row['title'] + ' · ' + row['status']
                                     + ' · 仅供类比，须复核适用性'))
+    if not is_baijiu_full(q):
+        results.sort(key=lambda row: 0 if any(
+            hit == row['reason'].split(' · ')[0].lower() or '-case-' in hit
+            for hit in row['hits']) else 1)
     return results or [dict(path='README.md', hits=[], reason='未匹配，请先明确部件、品类或任务')]
 
 
@@ -138,6 +188,14 @@ def self_test():
         '白酒包装全案设计': ['00-包装设计链路/08-', '07-视觉风格库/个人', '10-项目阶段模板/白酒', '99-'],
         '井序产品全案': ['00-包装设计链路/08-', '04-结构与刀版/白酒'],
         '双方案酒瓶礼盒': ['00-包装设计链路/08-', '10-项目阶段模板/白酒'],
+        '白酒包装视觉设计': [VISUAL_GUIDE, '02-包装案例库/02-'],
+        '同龙不同年份的系列视觉': [ARTWORK],
+        '只做课程展板': [PRESENTATION],
+        '井序只改水纹': [LIGHTING],
+        '灵感板和设计理念': [RESEARCH],
+        '形态设计草图': [FORM],
+        '包装平面图 三视图 瓶身效果图': [ARTWORK, DRAWINGS, LIGHTING],
+        '文化转译': [IDEATION],
         '仅瓶身效果图': ['07-视觉风格库/产品效果图'],
     }
     for query, prefixes in cases.items():
