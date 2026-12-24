@@ -1,18 +1,70 @@
-name: Validate packaging knowledge base
+# 公开仓 .github/workflows/validate-packaging.yml 替换建议稿
+# 相对 main 原版的关键变化：
+# 1) 补跑全量 unittest（原 CI 从不跑 tests/，测试回归无人发现）
+# 2) 补跑 studio_validate.py --public-repo .（拦截 private: 伪引用与公开仓内禁止提交的私有源文件后缀）
+# 3) 补跑教学刀版严格 SVG 图层检查（无散落图形、ART 不压 CUT）
+# 4) 补跑路由自测（仓库自带 recommend_design.py 自测 + 可选 studio_router --self-test）
+# 注意：公开仓 CI 绝不拉取私有主库文件；也不需要访问任何私有路径。
+name: validate-packaging
+
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check-documents:
+  validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           lfs: true
+
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Validate skeleton, numbering, links, and image placement
+          python-version: "3.11"
+
+      - name: "1. 既有仓库结构校验（保留）"
         run: python scripts/validate_repo.py
-      - name: Self-test cross-system candidate router
+
+      - name: "2. 既有路由自测（保留）"
         run: python scripts/recommend_design.py --self-test
+
+      - name: "3. 全量单元测试（新增——原 CI 完全漏跑；main 原样 24 项实测约 92 秒，PR-2A 后 26 项）"
+        run: python -m unittest discover -s tests -v
+
+      - name: "4. 公开仓防 private: 伪证据与防源文件误传（新增）"
+        run: python scripts/studio_validate.py --public-repo .
+
+      - name: "5. 公开刀版图层严格检查（新增）"
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "scripts")
+          from studio_validate import check_svg_layers
+          bad = []
+          for p in sorted(Path("04-结构与刀版/教学刀版").glob("*.svg")):
+              errors, warnings, info = check_svg_layers(p, strict=True, expect_dieline=True)
+              print(f"{p.name}: errors={len(errors)} loose={info['loose_count']}")
+              if errors:
+                  bad.append((str(p), errors))
+          if bad:
+              for b in bad:
+                  print("FAIL", b)
+              sys.exit(1)
+          print("OK: 教学刀版严格图层检查全部通过")
+          PY
+
+      - name: "6. 若已并入工具包路由则跑 v2 自测（可选步骤）"
+        if: hashFiles('scripts/studio_router.py') != ''
+        run: python scripts/studio_router.py --self-test
