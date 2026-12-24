@@ -81,7 +81,44 @@ class ValidationTests(unittest.TestCase):
     def test_routes(self):
         results = candidates('白酒礼盒 结构 标签 成本 运输')
         self.assertTrue(all((ROOT / row['path']).is_file() for row in results))
-        self.assertTrue(any('02-CASE-0001' in row['path'] for row in results))
+        self.assertTrue(any(c in row['path'] for row in results for c in ('02-CASE-0004', '02-CASE-0007', '02-CASE-0023', '02-CASE-0031')))
+        self.assertFalse(any('02-CASE-0001' in row['path'] for row in results))
+        for q in ('白酒 跨品类 瓶', '白酒 对照 02-CASE-0001', '可口可乐曲线玻璃瓶'):
+            self.assertTrue(any('02-CASE-0001' in r['path'] for r in candidates(q)))
+
+    def test_visual_workflow(self):
+        for q, expected in [('包装视觉设计', '包装视觉设计工作路线'),
+                            ('同龙不同年份', '从草图到系列平面稿'),
+                            ('白酒全案只做展板', '视觉提案与展板交付')]:
+            rows = candidates(q)
+            self.assertIn(expected, rows[0]['path'])
+            self.assertTrue(all((ROOT / r['path']).is_file() for r in rows))
+        for q in ('井序只改水纹', '白酒全案只出效果图'):
+            rows = candidates(q)
+            self.assertTrue(all(r['path'].startswith('07-') for r in rows))
+            self.assertTrue(any('布光' in r['path'] for r in rows))
+        self.assertEqual(len(candidates('白酒全案只做展板')), 1)
+        rows = candidates('年份原浆白酒全案')
+        for name in ('从产品依据到包装形态', '从草图到系列平面稿', '布光', '展板'):
+            self.assertTrue(any(name in row['path'] for row in rows))
+
+    def test_visual_assets(self):
+        import xml.etree.ElementTree as ET
+        for rel, groups in [
+            ('10-项目阶段模板/03-结构设计/瓶型九稿.svg', {a + b for a in 'ABC' for b in '123'}),
+            ('06-视觉设计与法规标注/同形三版.svg', {'layout-1', 'layout-2', 'layout-3'}),
+            ('10-项目阶段模板/04-视觉设计/瓶体三视图.svg', set()),
+            ('10-项目阶段模板/04-视觉设计/纸盒展开与成型.svg', {'front', 'side'}),
+        ]:
+            svg = ET.parse(self.root / rel).getroot()
+            ids = [n.get('id') for n in svg.iter() if n.get('id')]
+            self.assertEqual(len(ids), len(set(ids)))
+            self.assertTrue(groups <= set(ids))
+            for use in svg.findall('.//{http://www.w3.org/2000/svg}use'):
+                self.assertIn(use.attrib['href'].lstrip('#'), ids)
+        res = candidates('只做包装平面图、三视图和瓶身效果图')
+        for part in ('从草图到系列平面稿', '图纸与效果图核对', '布光'):
+            self.assertTrue(any(part in x['path'] for x in res))
 
     def test_full_routes(self):
         for q in ('白酒包装全案设计', '井序产品全案', '双方案酒瓶礼盒'):
