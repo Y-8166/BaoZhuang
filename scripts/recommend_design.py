@@ -13,7 +13,7 @@ PRESENTATION = '10-项目阶段模板/04-视觉设计/视觉提案与展板交�
 LIGHTING = '07-视觉风格库/包装效果图布光与镜头实作.md'
 IDEATION = '10-项目阶段模板/02-定位与策略/从产品依据到包装形态.md'
 # Small selection of documented examples, never a legal product classification.
-BAIJIU_EXAMPLES = {'02-CASE-' + n for n in ('0004', '0007', '0023', '0031')}
+BAIJIU_EXAMPLES = {'02-CASE-' + n for n in ('0004', '0007', '0023', '0031', '0038', '0039', '0040')}
 
 RESEARCH = '10-项目阶段模板/02-定位与策略/调研与灵感提炼.md'
 FORM = '10-项目阶段模板/03-结构设计/形态草图与选型.md'
@@ -28,6 +28,7 @@ ROUTES = [
     ('平面图 平面稿 主视觉 字标 瓶标 酒标 排版 版式图 系列设计 系列视觉 同龙 年份原浆 可印区 正背面', ARTWORK, '从黑白草图到跨面与跨款对照'),
     ('造型推导 主题推导 文化转译 设计草图 创意方向 造型草图', IDEATION, '推导造型并比较候选'),
     ('布光 灯位 水纹 透射 厚玻璃 精修 镜头 效果图', LIGHTING, '搭建可复核的拍摄对照'),
+    ('柏星龙 古5 国缘2049 辞典酱酒', '02-包装案例库/柏星龙白酒包装三案比较.md', '比较焕新、透明展示和开盒体验'),
     ('流程 关口 门禁 变更 验收', '00-包装设计链路/02-项目全流程与记录模板.md', '确定交付级别和放行证据'),
     ('立项 调研 受众 选题 场景', '10-项目阶段模板/01-立项调研/README.md', '定义 SKU、任务与渠道'),
     ('定位 策略 许可 来源', '10-项目阶段模板/02-定位与策略/README.md', '比较同口径候选并核实来源'),
@@ -152,6 +153,10 @@ def candidates(query):
                 keys.append('白酒')
             elif any(t in q for t in ('酒瓶', '酒水', '白酒')) and row['structure_primary'] == 'S03':
                 keys.append('酒')
+            if '柏星龙' in q and row['case_id'] in {'02-CASE-0037', '02-CASE-0038', '02-CASE-0039', '02-CASE-0040'}:
+                keys.append('柏星龙')
+            if row['case_id'] == '02-CASE-0038' and '古5' in q:
+                keys.append('古5')
             if '环保' in q and '13' in row['topics'].split('/'):
                 keys.append('环保')
             hits = list(dict.fromkeys(k for k in keys if k in q))

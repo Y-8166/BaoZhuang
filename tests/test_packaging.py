@@ -81,7 +81,7 @@ class ValidationTests(unittest.TestCase):
     def test_routes(self):
         results = candidates('白酒礼盒 结构 标签 成本 运输')
         self.assertTrue(all((ROOT / row['path']).is_file() for row in results))
-        self.assertTrue(any(c in row['path'] for row in results for c in ('02-CASE-0004', '02-CASE-0007', '02-CASE-0023', '02-CASE-0031')))
+        self.assertTrue(any('02-CASE-0038' in row['path'] for row in results))
         self.assertFalse(any('02-CASE-0001' in row['path'] for row in results))
         for q in ('白酒 跨品类 瓶', '白酒 对照 02-CASE-0001', '可口可乐曲线玻璃瓶'):
             self.assertTrue(any('02-CASE-0001' in r['path'] for r in candidates(q)))
@@ -89,7 +89,9 @@ class ValidationTests(unittest.TestCase):
     def test_visual_workflow(self):
         for q, expected in [('包装视觉设计', '包装视觉设计工作路线'),
                             ('同龙不同年份', '从草图到系列平面稿'),
-                            ('白酒全案只做展板', '视觉提案与展板交付')]:
+                            ('白酒全案只做展板', '视觉提案与展板交付'),
+                            ('国缘2049', '02-CASE-0039'),
+                            ('辞典酱酒', '02-CASE-0040')]:
             rows = candidates(q)
             self.assertIn(expected, rows[0]['path'])
             self.assertTrue(all((ROOT / r['path']).is_file() for r in rows))
